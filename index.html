@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>Anime Tube Pro Infinity — Premium Anime Streaming</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#050505;--bg2:#0a0a0a;--bg3:#111;--bg4:#1a1a1a;--neon:#00ff99;--neon-dim:rgba(0,255,153,.12);--neon-glow:0 0 20px rgba(0,255,153,.3),0 0 60px rgba(0,255,153,.08);--glass:rgba(255,255,255,.03);--glass2:rgba(255,255,255,.06);--glass3:rgba(255,255,255,.1);--gborder:rgba(255,255,255,.08);--text:#fff;--text2:rgba(255,255,255,.7);--text3:rgba(255,255,255,.35);--red:#ff4757;--orange:#ff8c00;--purple:#a855f7;--blue:#3b82f6;--pink:#ec4899;--yellow:#fbbf24;--cyan:#22d3ee;--r:12px;--rl:20px;--navh:64px}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:9px}
+::selection{background:var(--neon);color:#000}
+img{display:block;max-width:100%}
+button{cursor:pointer;border:none;background:none;color:inherit;font-family:inherit}
+a{color:inherit;text-decoration:none}
+input,textarea,select{font-family:inherit}
+#loader{position:fixed;inset:0;z-index:99999;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.ld-w{position:relative;width:120px;height:120px;margin-bottom:30px}
+.ld-r{position:absolute;inset:0;border-radius:50%;border:2px solid transparent}
+.ld-r:nth-child(1){border-top-color:var(--neon);animation:sp 1.2s linear infinite}
+.ld-r:nth-child(2){inset:8px;border-right-color:var(--blue);animation:sp 1.6s linear infinite reverse}
+.ld-r:nth-child(3){inset:16px;border-bottom-color:var(--purple);animation:sp 2s linear infinite}
+.ld-i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--neon);animation:lp 1.5s ease infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes lp{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+.ld-t{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,var(--neon),var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+.ld-s{font-size:.75rem;color:var(--text3);letter-spacing:.15em;text-transform:uppercase;margin-bottom:24px}
+.ld-bw{width:220px;height:2px;background:rgba(255,255,255,.06);border-radius:9px;overflow:hidden}
+.ld-bf{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--neon),var(--blue));box-shadow:0 0 15px var(--neon);transition:width .3s}
+.ld-p{font-size:.7rem;color:var(--text3);margin-top:10px;font-variant-numeric:tabular-nums}
+.ld-pt{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ld-pi{position:absolute;width:2px;height:2px;background:var(--neon);border-radius:50%;opacity:0;animation:lf 3s ease infinite}
+@keyframes lf{0%{opacity:0;transform:translateY(100vh) scale(0)}20%{opacity:.5}80%{opacity:.2}100%{opacity:0;transform:translateY(-20vh) scale(1)}}
+#pBg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--navh);display:flex;align-items:center;gap:10px;padding:0 16px;background:rgba(5,5,5,.6);backdrop-filter:blur(24px) saturate(1.5);border-bottom:1px solid var(--gborder);transition:background .3s}
+nav.scrolled{background:rgba(5,5,5,.92)}
+.nl{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:var(--neon);text-shadow:var(--neon-glow);white-space:nowrap;display:flex;align-items:center;gap:5px;flex-shrink:0}
+.nls{display:flex;gap:2px;overflow-x:auto;flex-shrink:0;scrollbar-width:none}.nls::-webkit-scrollbar{display:none}
+.nls button{padding:5px 10px;border-radius:8px;font-size:.75rem;font-weight:500;color:var(--text2);white-space:nowrap;transition:all .2s}
+.nls button:hover,.nls button.active{color:var(--neon);background:var(--neon-dim)}
+.ns{position:relative;flex:1;max-width:300px;margin-left:auto}
+.ns input{width:100%;padding:7px 10px 7px 30px;background:var(--glass2);border:1px solid var(--gborder);border-radius:8px;color:var(--text);font-size:.8rem;outline:none;transition:border-color .3s}
+.ns input:focus{border-color:rgba(0,255,153,.4)}
+.ns input::placeholder{color:var(--text3)}
+.ns-icon{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:.95rem;pointer-events:none}
+.nb{display:flex;gap:4px;flex-shrink:0}
+.nib{width:32px;height:32px;border-radius:8px;background:var(--glass2);display:flex;align-items:center;justify-content:center;transition:all .2s;position:relative;font-size:.95rem}
+.nib:hover{background:var(--glass3);color:var(--neon)}
+.nib .bdg{position:absolute;top:-3px;right:-3px;min-width:14px;height:14px;border-radius:7px;background:var(--red);font-size:.5rem;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 3px;color:#fff}
+.hb{display:none;width:32px;height:32px;align-items:center;justify-content:center;border-radius:8px;background:var(--glass2);flex-shrink:0;font-size:1.1rem}
+.mm{display:none;position:fixed;top:var(--navh);left:0;right:0;bottom:0;z-index:999;background:rgba(5,5,5,.97);backdrop-filter:blur(20px);padding:16px;overflow-y:auto;flex-direction:column;gap:3px}
+.mm.open{display:flex}
+.mm button{padding:11px 14px;border-radius:10px;font-size:.9rem;font-weight:500;color:var(--text2);text-align:left;transition:all .2s;display:flex;align-items:center;gap:10px}
+.mm button:hover{color:var(--neon);background:var(--neon-dim)}
+.sd{position:absolute;top:calc(100% + 4px);left:0;right:0;background:rgba(12,12,12,.96);backdrop-filter:blur(20px);border:1px solid var(--gborder);border-radius:var(--r);max-height:360px;overflow-y:auto;display:none;z-index:100}
+.sd.show{display:block}
+.sdi{display:flex;gap:10px;padding:8px;cursor:pointer;transition:background .2s;border-radius:8px;margin:2px 4px}
+.sdi:hover{background:var(--glass2)}
+.sdi img{width:42px;height:60px;object-fit:cover;border-radius:6px;flex-shrink:0;background:#0a0a0a}
+.sdi h4{font-size:.78rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sdi p{font-size:.66rem;color:var(--text3)}
+.sde{text-align:center;padding:24px;color:var(--text3);font-size:.8rem}
+.hero{position:relative;width:100%;height:82vh;min-height:460px;max-height:760px;overflow:hidden;margin-top:var(--navh)}
+.hs{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.hs.active{opacity:1;pointer-events:auto}
+.hs img{width:100%;height:100%;object-fit:cover}
+.hg{position:absolute;inset:0;background:linear-gradient(to right,rgba(5,5,5,.95) 0%,rgba(5,5,5,.5) 45%,transparent 75%),linear-gradient(to top,var(--bg) 0%,transparent 50%)}
+.hc{position:absolute;bottom:10%;left:20px;right:42%;z-index:2;max-width:560px}
+.hbb{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;background:var(--neon-dim);border:1px solid rgba(0,255,153,.2);border-radius:16px;font-size:.63rem;font-weight:600;color:var(--neon);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+.ht{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,4.5vw,3rem);font-weight:800;line-height:1.08;margin-bottom:10px;text-shadow:0 2px 30px rgba(0,0,0,.8)}
+.hm{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:.76rem;color:var(--text2)}
+.hm span{display:flex;align-items:center;gap:3px}
+.hm .rt{color:var(--orange)}
+.hd{font-size:.82rem;color:var(--text2);line-height:1.65;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap}
+.bp{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;background:var(--neon);color:#000;font-weight:700;font-size:.83rem;border-radius:10px;transition:all .25s;box-shadow:0 0 20px rgba(0,255,153,.25)}
+.bp:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,255,153,.5)}
+.bgg{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;background:rgba(255,255,255,.07);border:1px solid var(--gborder);font-weight:600;font-size:.83rem;border-radius:10px;transition:all .25s}
+.bgg:hover{background:rgba(255,255,255,.13)}
+.hdots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
+.hdots button{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s}
+.hdots button.active{background:var(--neon);width:22px;border-radius:4px;box-shadow:0 0 8px var(--neon)}
+.sec{position:relative;z-index:1;padding:32px 16px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+.sh h2{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.sh h2 .ac2{color:var(--neon);text-shadow:0 0 12px rgba(0,255,153,.3)}
+.sa2{font-size:.76rem;color:var(--neon);font-weight:600;display:flex;align-items:center;gap:3px;flex-shrink:0}
+.sw{position:relative}
+.sl{display:flex;gap:10px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px}
+.sl::-webkit-scrollbar{display:none}
+.ar{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);border:1px solid var(--gborder);display:flex;align-items:center;justify-content:center;color:var(--text);transition:all .25s;opacity:0}
+.sw:hover .ar{opacity:1}
+.ar:hover{background:var(--neon);color:#000;border-color:var(--neon)}
+.ar.l{left:-4px}
+.ar.r{right:-4px}
+.cd{flex:0 0 165px;cursor:pointer;transition:transform .35s cubic-bezier(.4,0,.2,1);position:relative;border-radius:var(--r);overflow:visible}
+.cd:hover{transform:scale(1.08) translateY(-6px);z-index:10}
+.ci{position:relative;width:100%;aspect-ratio:2/3;overflow:hidden;border-radius:var(--r);background:#0a0a0a}
+.ci img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cd:hover .ci img{transform:scale(1.1)}
+.co{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.15) 45%,transparent 65%);opacity:0;transition:opacity .35s;display:flex;flex-direction:column;justify-content:flex-end;padding:10px}
+.cd:hover .co{opacity:1}
+.cp2{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);width:38px;height:38px;border-radius:50%;background:var(--neon);color:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:all .35s;font-size:1rem}
+.cd:hover .cp2{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cbd{position:absolute;top:5px;left:5px;padding:2px 6px;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);border-radius:5px;font-size:.58rem;font-weight:700;color:var(--orange);display:flex;align-items:center;gap:2px;z-index:2}
+.ce2{position:absolute;top:5px;right:5px;padding:2px 6px;background:rgba(0,255,153,.12);backdrop-filter:blur(6px);border:1px solid rgba(0,255,153,.18);border-radius:5px;font-size:.53rem;font-weight:600;color:var(--neon);z-index:2}
+.cf2{position:absolute;inset:-2px;border-radius:var(--r);background:linear-gradient(135deg,rgba(0,255,153,.12),transparent,rgba(0,255,153,.06));opacity:0;transition:opacity .35s;z-index:-1;filter:blur(6px)}
+.cd:hover .cf2{opacity:1}
+.cn{padding:7px 2px 0}
+.cn h3{font-size:.76rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.cn .cg2{display:flex;gap:3px;flex-wrap:wrap}
+.cn .cg2 span{font-size:.56rem;padding:1px 5px;background:var(--glass2);border-radius:4px;color:var(--text3);white-space:nowrap}
+.cwc{flex:0 0 250px}
+.cwc .ci{aspect-ratio:16/9}
+.cwb{height:3px;background:rgba(255,255,255,.08);border-radius:9px;margin-top:5px;overflow:hidden}
+.cwf{height:100%;background:var(--neon);border-radius:9px}
+.mbg{position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 10px}
+.mbg.open{display:flex}
+.mdl{width:100%;max-width:860px;background:var(--bg2);border:1px solid var(--gborder);border-radius:var(--rl);overflow:hidden;animation:mI .35s ease}
+@keyframes mI{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.mh{position:relative;width:100%;height:260px;overflow:hidden;background:#0a0a0a}
+.mh img{width:100%;height:100%;object-fit:cover}
+.mgg{position:absolute;inset:0;background:linear-gradient(to top,var(--bg2) 0%,transparent 60%)}
+.mx{position:absolute;top:10px;right:10px;z-index:2;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;transition:background .2s;font-size:.95rem}
+.mx:hover{background:var(--red)}
+.mb2{padding:0 20px 20px;margin-top:-45px;position:relative;z-index:1}
+.mt2{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:10px}
+.mm3{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:.76rem;color:var(--text2)}
+.mm3 span{display:flex;align-items:center;gap:3px}
+.md2{font-size:.82rem;color:var(--text2);line-height:1.7;margin-bottom:14px}
+.mg3{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px}
+.mg3 span{padding:3px 10px;background:var(--neon-dim);border:1px solid rgba(0,255,153,.12);border-radius:14px;font-size:.68rem;font-weight:600;color:var(--neon)}
+.ma{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.sts{display:flex;gap:4px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.sts::-webkit-scrollbar{display:none}
+.st{padding:6px 16px;border-radius:8px;font-size:.76rem;font-weight:600;color:var(--text3);background:var(--glass);border:1px solid transparent;white-space:nowrap;transition:all .2s}
+.st:hover{color:var(--text2);background:var(--glass2)}
+.st.active{color:var(--neon);background:var(--neon-dim);border-color:rgba(0,255,153,.2)}
+.el{display:flex;flex-direction:column;gap:4px;max-height:400px;overflow-y:auto;scrollbar-width:thin;padding-right:4px}
+.ei{display:flex;gap:10px;padding:9px;border-radius:var(--r);background:var(--glass);border:1px solid transparent;cursor:pointer;transition:all .2s;align-items:center}
+.ei:hover{background:var(--glass2);border-color:var(--gborder)}
+.ei.watching{border-color:rgba(0,255,153,.18);background:var(--neon-dim)}
+.ei-img{width:100px;height:56px;object-fit:cover;border-radius:6px;flex-shrink:0;background:#0a0a0a}
+.ef{flex:1;min-width:0}
+.ef h4{font-size:.8rem;font-weight:600;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.ef h4 .ec{color:var(--neon);font-size:.7rem;font-weight:700;background:var(--neon-dim);padding:2px 7px;border-radius:5px;border:1px solid rgba(0,255,153,.15);font-family:'JetBrains Mono',monospace}
+.ef p{font-size:.68rem;color:var(--text3)}
+.eb{width:30px;height:30px;border-radius:50%;background:var(--neon);color:#000;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:0;transition:opacity .2s;font-size:.85rem}
+.ei:hover .eb{opacity:1}
+.src-sel{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap}
+.src-btn{padding:5px 12px;border-radius:8px;font-size:.73rem;font-weight:600;color:var(--text3);background:var(--glass);border:1px solid transparent;transition:all .2s;display:flex;align-items:center;gap:4px}
+.src-btn:hover{color:var(--text2);background:var(--glass2)}
+.src-btn.active{color:var(--neon);background:var(--neon-dim);border-color:rgba(0,255,153,.2)}
+.src-btn .dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.src-btn .dot.g{background:var(--neon);box-shadow:0 0 5px var(--neon)}
+.src-btn .dot.b{background:var(--blue);box-shadow:0 0 5px var(--blue)}
+.src-btn .dot.o{background:var(--orange);box-shadow:0 0 5px var(--orange)}
+.pb{position:fixed;inset:0;z-index:9999;background:#000;display:none;flex-direction:column}
+.pb.open{display:flex}
+.pt{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);flex-shrink:0}
+.pbk{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:background .2s;flex-shrink:0}
+.pbk:hover{background:rgba(255,255,255,.18)}
+.pti{flex:1;min-width:0}
+.pti h3{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pti p{font-size:.66rem;color:var(--text3);font-family:'JetBrains Mono',monospace}
+.pta{display:flex;gap:4px;flex-shrink:0}
+.ptab{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:.95rem}
+.ptab:hover{background:rgba(255,255,255,.18);color:var(--neon)}
+.ptab.spin iconify-icon{animation:sp .5s linear infinite}
+.pif{flex:1;position:relative;background:#000;min-height:0}
+.pif iframe{width:100%;height:100%;border:none;position:absolute;inset:0}
+.pn{display:flex;align-items:center;gap:5px;padding:6px 12px;background:rgba(0,0,0,.9);border-top:1px solid var(--gborder);flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.pn::-webkit-scrollbar{display:none}
+.pnb{padding:4px 10px;border-radius:6px;font-size:.67rem;font-weight:600;color:var(--text3);background:var(--glass);white-space:nowrap;transition:all .2s;font-family:'JetBrains Mono',monospace}
+.pnb:hover{color:var(--text);background:var(--glass2)}
+.pnb.active{color:var(--neon);background:var(--neon-dim);border:1px solid rgba(0,255,153,.18)}
+.pld{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);z-index:2;transition:opacity .3s}
+.pld.hide{opacity:0;pointer-events:none}
+.pls2{width:32px;height:32px;border:3px solid var(--bg3);border-top-color:var(--neon);border-radius:50%;animation:sp .7s linear infinite;margin-bottom:8px}
+.gpm{position:fixed;inset:0;z-index:6000;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.gpm.open{display:flex}
+.gpc{width:100%;max-width:580px;max-height:85vh;background:var(--bg2);border:1px solid var(--gborder);border-radius:var(--rl);overflow:hidden;animation:mI .3s ease;display:flex;flex-direction:column}
+.gph{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--gborder);flex-shrink:0}
+.gph h2{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.gph h2 iconify-icon{color:var(--neon)}
+.gpx{width:30px;height:30px;border-radius:50%;background:var(--glass2);display:flex;align-items:center;justify-content:center;transition:background .2s;font-size:.95rem}
+.gpx:hover{background:var(--red)}
+.gpb{padding:16px 18px;overflow-y:auto;flex:1}
+.gpa{display:flex;gap:6px;padding:12px 18px;border-top:1px solid var(--gborder);flex-shrink:0;flex-wrap:wrap}
+.rule-item{display:flex;gap:10px;padding:10px;border-radius:var(--r);background:var(--glass);border:1px solid var(--gborder);margin-bottom:6px;align-items:flex-start}
+.rule-num{width:26px;height:26px;border-radius:7px;background:var(--neon-dim);color:var(--neon);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;font-family:'JetBrains Mono',monospace}
+.rule-text{font-size:.8rem;color:var(--text2);line-height:1.5}
+.rule-text strong{color:var(--text)}
+.note-area{width:100%;min-height:110px;padding:12px;background:var(--glass);border:1px solid var(--gborder);border-radius:var(--r);color:var(--text);font-size:.83rem;line-height:1.6;resize:vertical;outline:none;transition:border-color .3s}
+.note-area:focus{border-color:rgba(0,255,153,.4)}
+.note-area::placeholder{color:var(--text3)}
+.note-meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:.68rem;color:var(--text3)}
+.hi{display:flex;gap:10px;padding:9px;border-radius:var(--r);background:var(--glass);border:1px solid transparent;margin-bottom:5px;align-items:center;transition:all .2s}
+.hi:hover{background:var(--glass2);border-color:var(--gborder)}
+.hi img{width:55px;height:78px;object-fit:cover;border-radius:6px;flex-shrink:0;background:#0a0a0a}
+.hf{flex:1;min-width:0}
+.hf h4{font-size:.8rem;font-weight:600;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hf p{font-size:.68rem;color:var(--text3)}
+.hx{width:26px;height:26px;border-radius:6px;background:transparent;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--text3);flex-shrink:0}
+.hx:hover{background:rgba(255,71,87,.15);color:var(--red)}
+.sup-card{display:flex;gap:12px;padding:14px;border-radius:var(--r);background:var(--glass);border:1px solid var(--gborder);margin-bottom:8px;transition:all .2s;cursor:pointer}
+.sup-card:hover{background:var(--glass2);border-color:rgba(0,255,153,.2);transform:translateY(-1px)}
+.sup-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.sup-icon.email{background:rgba(59,130,246,.15);color:var(--blue)}
+.sup-icon.insta{background:linear-gradient(135deg,rgba(253,29,29,.2),rgba(131,58,180,.2),rgba(252,176,69,.2));color:var(--pink)}
+.sup-info h4{font-size:.88rem;font-weight:600;margin-bottom:1px}
+.sup-info p{font-size:.72rem;color:var(--text3)}
+.sup-info .link{font-size:.75rem;color:var(--neon);font-family:'JetBrains Mono',monospace;margin-top:3px;display:block;word-break:break-all}
+.sup-divider{height:1px;background:var(--gborder);margin:14px 0}
+.sup-note{padding:10px;border-radius:var(--r);background:var(--neon-dim);border:1px solid rgba(0,255,153,.12);font-size:.76rem;color:var(--text2);line-height:1.5}
+.sup-note strong{color:var(--neon)}
+.btn-d{padding:7px 16px;background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.2);border-radius:8px;color:var(--red);font-weight:600;font-size:.78rem;transition:all .2s;display:flex;align-items:center;gap:5px}
+.btn-d:hover{background:rgba(255,71,87,.25)}
+.btn-n{padding:7px 16px;background:var(--neon-dim);border:1px solid rgba(0,255,153,.2);border-radius:8px;color:var(--neon);font-weight:600;font-size:.78rem;transition:all .2s;display:flex;align-items:center;gap:5px}
+.btn-n:hover{background:rgba(0,255,153,.2)}
+.btn-g{padding:7px 16px;background:var(--glass2);border:1px solid var(--gborder);border-radius:8px;color:var(--text2);font-weight:600;font-size:.78rem;transition:all .2s;display:flex;align-items:center;gap:5px}
+.btn-g:hover{background:var(--glass3);color:var(--text)}
+.tc{position:fixed;bottom:16px;right:16px;z-index:99999;display:flex;flex-direction:column;gap:5px}
+.toast{padding:9px 16px;background:rgba(12,12,12,.95);backdrop-filter:blur(16px);border:1px solid var(--gborder);border-radius:10px;font-size:.78rem;font-weight:500;display:flex;align-items:center;gap:6px;animation:tI .3s ease;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:320px}
+.toast.out{animation:tO .3s ease forwards}
+@keyframes tI{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes tO{to{opacity:0;transform:translateX(30px)}}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:var(--r);background:var(--glass);border:1px solid var(--gborder);margin-bottom:8px}
+.set-row .set-l{font-size:.82rem;font-weight:600}
+.set-row .set-d{font-size:.68rem;color:var(--text3)}
+.tgl{position:relative;width:42px;height:22px;cursor:pointer;display:inline-block}
+.tgl input{display:none}
+.tgl span{position:absolute;inset:0;background:var(--bg3);border-radius:11px;transition:all .3s;border:1px solid var(--gborder)}
+.tgl span::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--text3);transition:all .3s}
+.tgl input:checked+span{background:var(--neon);border-color:var(--neon)}
+.tgl input:checked+span::after{left:22px;background:#fff}
+footer{position:relative;z-index:1;border-top:1px solid var(--gborder);padding:32px 16px 16px;margin-top:32px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;max-width:1000px;margin:0 auto 20px}
+.fc h4{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:700;margin-bottom:10px;color:var(--neon)}
+.fc a{display:flex;align-items:center;gap:5px;font-size:.72rem;color:var(--text3);padding:2px 0;transition:color .2s}
+.fc a:hover{color:var(--text)}
+.fbb{text-align:center;font-size:.66rem;color:var(--text3);border-top:1px solid var(--gborder);padding-top:14px;max-width:1000px;margin:0 auto;line-height:1.8}
+@media(max-width:900px){.hc{right:16px;bottom:8%}.ht{font-size:clamp(1.4rem,5vw,2.2rem)}.mh{height:180px}.mb2{padding:0 14px 14px}}
+@media(max-width:640px){nav{padding:0 8px;gap:6px}.nls{display:none}.hb{display:flex}.ns{max-width:120px}.hero{height:60vh;min-height:350px}.hbtns{flex-direction:column}.hbtns button{width:100%;justify-content:center}.sec{padding:20px 10px}.cd{flex:0 0 125px}.cwc{flex:0 0 190px}.mdl{border-radius:var(--r)}.mh{height:140px}.mt2{font-size:1.1rem}.ei{padding:6px;gap:6px}.ei-img{width:70px;height:40px}.fg{grid-template-columns:1fr 1fr}.hi img{width:42px;height:60px}.nb .nib:nth-child(n+2){display:none}}
+@media(min-width:1400px){.cd{flex:0 0 190px}.cwc{flex:0 0 290px}}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="ld-pt" id="ldPt"></div><div class="ld-w"><div class="ld-r"></div><div class="ld-r"></div><div class="ld-r"></div><div class="ld-i"><iconify-icon icon="mdi:play"></iconify-icon></div></div><div class="ld-t">Anime Tube Pro Infinity</div><div class="ld-s">Loading your anime universe</div><div class="ld-bw"><div class="ld-bf" id="ldB"></div></div><div class="ld-p" id="ldP">0%</div></div>
+
+<canvas id="pBg"></canvas>
+
+<nav id="navbar">
+<a class="nl" href="#"><iconify-icon icon="mdi:play-circle"></iconify-icon> Anime Tube Pro</a>
+<div class="nls" id="navL"></div>
+<div class="ns"><span class="ns-icon"><iconify-icon icon="mdi:magnify"></iconify-icon></span><input type="text" id="sI" placeholder="Search anime..." autocomplete="off"><div class="sd" id="sD"></div></div>
+<div class="nb">
+<button class="nib" onclick="openP('history')" title="History"><iconify-icon icon="mdi:history"></iconify-icon><span class="bdg" id="hBdg" style="display:none">0</span></button>
+<button class="nib" onclick="openP('notes')" title="Notes"><iconify-icon icon="mdi:notebook-edit"></iconify-icon></button>
+<button class="nib" onclick="openP('rules')" title="Rules"><iconify-icon icon="mdi:shield-check"></iconify-icon></button>
+<button class="nib" onclick="openP('support')" title="Support"><iconify-icon icon="mdi:headset"></iconify-icon></button>
+<button class="nib" onclick="openP('settings')" title="Settings"><iconify-icon icon="mdi:cog"></iconify-icon></button>
+</div>
+<button class="hb" id="hBtn"><iconify-icon icon="mdi:menu"></iconify-icon></button>
+</nav>
+<div class="mm" id="mM"></div>
+
+<section class="hero" id="heroS"></section>
+<main id="mainC"></main>
+
+<div class="mbg" id="aM"><div class="mdl" id="aMC"></div></div>
+
+<div class="pb" id="pM">
+<div class="pt">
+<button class="pbk" onclick="closePlayer()"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+<div class="pti"><h3 id="pT"></h3><p id="pE"></p></div>
+<div class="pta">
+<button class="ptab" id="refBtn" onclick="doRefresh()" title="Refresh"><iconify-icon icon="mdi:refresh"></iconify-icon></button>
+<button class="ptab" onclick="doNewTab()" title="Open in New Tab"><iconify-icon icon="mdi:open-in-new"></iconify-icon></button>
+</div>
+</div>
+<div class="pif"><div class="pld" id="pLd"><div class="pls2"></div><span style="font-size:.72rem;color:var(--text3)" id="pLdT">Connecting...</span></div><iframe id="pIf" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation allowfullscreen" allowfullscreen></iframe></div>
+<div class="pn" id="pN"></div>
+</div>
+
+<div class="gpm" id="p-rules"><div class="gpc"><div class="gph"><h2><iconify-icon icon="mdi:shield-check"></iconify-icon> Rules</h2><button class="gpx" onclick="closeP('rules')"><iconify-icon icon="mdi:close"></iconify-icon></button></div><div class="gpb" id="rulesBody"></div><div class="gpa"><button class="btn-g" onclick="closeP('rules')"><iconify-icon icon="mdi:check"></iconify-icon> Got It</button></div></div></div>
+
+<div class="gpm" id="p-notes"><div class="gpc"><div class="gph"><h2><iconify-icon icon="mdi:notebook-edit"></iconify-icon> My Notes</h2><button class="gpx" onclick="closeP('notes')"><iconify-icon icon="mdi:close"></iconify-icon></button></div><div class="gpb"><p style="font-size:.76rem;color:var(--text3);margin-bottom:10px">Write your anime thoughts, episode reactions, or reminders.</p><textarea class="note-area" id="noteArea" placeholder="Write your notes here..."></textarea><div class="note-meta"><span id="nCnt">0 chars</span><span id="nSave" style="color:var(--neon);opacity:0;transition:opacity .3s">✓ Saved</span></div></div><div class="gpa"><button class="btn-n" onclick="saveNote()"><iconify-icon icon="mdi:content-save"></iconify-icon> Save</button><button class="btn-d" onclick="clearNote()"><iconify-icon icon="mdi:delete"></iconify-icon> Clear</button></div></div></div>
+
+<div class="gpm" id="p-history"><div class="gpc"><div class="gph"><h2><iconify-icon icon="mdi:history"></iconify-icon> Watch History</h2><button class="gpx" onclick="closeP('history')"><iconify-icon icon="mdi:close"></iconify-icon></button></div><div class="gpb" id="histBody"></div><div class="gpa"><button class="btn-d" onclick="clearHist()"><iconify-icon icon="mdi:delete-sweep"></iconify-icon> Clear All</button><button class="btn-g" onclick="exportHist()"><iconify-icon icon="mdi:download"></iconify-icon> Export</button></div></div></div>
+
+<div class="gpm" id="p-support"><div class="gpc"><div class="gph"><h2><iconify-icon icon="mdi:headset"></iconify-icon> Support</h2><button class="gpx" onclick="closeP('support')"><iconify-icon icon="mdi:close"></iconify-icon></button></div><div class="gpb">
+<a class="sup-card" href="mailto:Animetubepro@proton.me" target="_blank" rel="noopener"><div class="sup-icon email"><iconify-icon icon="mdi:email-outline"></iconify-icon></div><div class="sup-info"><h4>Email Support</h4><p>Bugs, DMCA, partnerships</p><span class="link">Animetubepro@proton.me</span></div></a>
+<a class="sup-card" href="https://www.instagram.com/animetubepro/" target="_blank" rel="noopener"><div class="sup-icon insta"><iconify-icon icon="mdi:instagram"></iconify-icon></div><div class="sup-info"><h4>Instagram</h4><p>Updates, memes, announcements</p><span class="link">@animetubepro</span></div></a>
+<div class="sup-divider"></div>
+<div class="sup-note"><strong>💡 Tips:</strong><br>• Video not loading? Switch sources<br>• Use Refresh button in player<br>• Open in New Tab if embed fails<br>• Disable ad blockers if needed</div>
+<div class="sup-divider"></div>
+<div class="sup-note" style="background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.2)"><strong>📋 When contacting us include:</strong><br>• Anime name + episode<br>• Which source tried<br>• Screenshot of error<br>• Browser + device</div>
+</div><div class="gpa"><button class="btn-g" onclick="closeP('support')"><iconify-icon icon="mdi:close"></iconify-icon> Close</button></div></div></div>
+
+<div class="gpm" id="p-settings"><div class="gpc"><div class="gph"><h2><iconify-icon icon="mdi:cog"></iconify-icon> Settings</h2><button class="gpx" onclick="closeP('settings')"><iconify-icon icon="mdi:close"></iconify-icon></button></div><div class="gpb">
+<div class="set-row"><div><div class="set-l">Auto-play Next</div><div class="set-d">Play next episode automatically</div></div><label class="tgl"><input type="checkbox" id="sAutoplay" onchange="svSet('autoplay',this.checked)"><span></span></label></div>
+<div class="set-row"><div><div class="set-l">Default Source</div><div class="set-d">Which source to try first</div></div><select id="sSrc" onchange="svSet('src',this.value);curSrc=+this.value" style="padding:5px 8px;background:var(--bg3);border:1px solid var(--gborder);border-radius:6px;color:var(--text);font-size:.76rem;outline:none"><option value="0">AnimeSalt</option><option value="1">VidSrc</option><option value="2">Backup</option></select></div>
+<div class="set-row"><div><div class="set-l">Storage</div><div class="set-d" id="storTxt">Calculating...</div></div><div style="width:100px;height:5px;background:var(--bg3);border-radius:9px;overflow:hidden"><div id="storBar" style="height:100%;background:var(--neon);border-radius:9px;transition:width .3s"></div></div></div>
+</div><div class="gpa"><button class="btn-d" onclick="clearAll()"><iconify-icon icon="mdi:nuke"></iconify-icon> Clear All Data</button><button class="btn-g" onclick="closeP('settings')"><iconify-icon icon="mdi:close"></iconify-icon> Close</button></div></div></div>
+
+<div class="tc" id="tC"></div>
+
+<footer>
+<div class="fg">
+<div class="fc"><h4>Anime Tube Pro</h4><a href="#" onclick="openP('rules');return false"><iconify-icon icon="mdi:shield-check"></iconify-icon> Rules</a><a href="#" onclick="openP('support');return false"><iconify-icon icon="mdi:headset"></iconify-icon> Support</a><a href="#"><iconify-icon icon="mdi:information"></iconify-icon> About</a></div>
+<div class="fc"><h4>Browse</h4><a href="#"><iconify-icon icon="mdi:fire"></iconify-icon> Trending</a><a href="#"><iconify-icon icon="mdi:crown"></iconify-icon> Top Rated</a><a href="#"><iconify-icon icon="mdi:new-box"></iconify-icon> New</a></div>
+<div class="fc"><h4>Account</h4><a href="#" onclick="openP('history');return false"><iconify-icon icon="mdi:history"></iconify-icon> History</a><a href="#" onclick="openP('notes');return false"><iconify-icon icon="mdi:notebook-edit"></iconify-icon> Notes</a><a href="#" onclick="openP('settings');return false"><iconify-icon icon="mdi:cog"></iconify-icon> Settings</a></div>
+<div class="fc"><h4>Contact</h4><a href="mailto:Animetubepro@proton.me" target="_blank" rel="noopener"><iconify-icon icon="mdi:email-outline" style="color:var(--blue)"></iconify-icon> Email</a><a href="https://www.instagram.com/animetubepro/" target="_blank" rel="noopener"><iconify-icon icon="mdi:instagram" style="color:var(--pink)"></iconify-icon> Instagram</a></div>
+</div>
+<div class="fbb">© 2025 Anime Tube Pro Infinity · Videos from AnimeSalt · <a href="mailto:Animetubepro@proton.me" target="_blank" rel="noopener" style="color:var(--neon)">Animetubepro@proton.me</a> · <a href="https://www.instagram.com/animetubepro/" target="_blank" rel="noopener" style="color:var(--pink)">@animetubepro</a></div>
+</footer>
+
+<script>
+// ===== DB MUST BE FIRST =====
+var II='https://cdn.myanimelist.net/images/anime/';
+function E(c){return Array.from({length:c},function(_,i){return{n:i+1,t:'Episode '+(i+1),d:'24m',v:''}})}
+function S(s){return s.map(function(c,i){return{s:i+1,episodes:E(c)}})}
+
+var DB=[
+{id:'solo-leveling',title:'Solo Leveling',jp:'Ore dake Level Up na Ken',r:8.7,y:2024,g:['Action','Fantasy'],img:II+'1402/138270l.jpg',desc:'Sung Jinwoo gains a mysterious power to level up without limit.',feat:1,cat:'trending',ep:[{s:1,episodes:[{n:1,t:"I'm Used to It",d:'24m',v:''},{n:2,t:'If I Had One More Chance',d:'24m',v:''},{n:3,t:"It's Like a Game",d:'24m',v:''},{n:4,t:"I've Gotta Get Stronger",d:'24m',v:''},{n:5,t:'A Pretty Good Deal',d:'24m',v:''},{n:6,t:'The Real Hunt Begins',d:'24m',v:''},{n:7,t:'Let Me See',d:'24m',v:''},{n:8,t:'This Is Frustrating',d:'24m',v:''},{n:9,t:"You've Been Hiding Skills",d:'24m',v:''},{n:10,t:'What Is This, a Penalty?',d:'24m',v:''},{n:11,t:'A Knight Who Defends an Empty Throne',d:'24m',v:''},{n:12,t:'Arise',d:'24m',v:''}]},{s:2,episodes:[{n:1,t:"Someone Else's Drama",d:'24m',v:''},{n:2,t:'Those Who Understand',d:'24m',v:''},{n:3,t:'Into the Abyss',d:'24m',v:''},{n:4,t:'The Shadow Army',d:'24m',v:''},{n:5,t:'Monarchs War',d:'24m',v:''},{n:6,t:'Side Story',d:'24m',v:''},{n:7,t:'Reunion',d:'24m',v:''},{n:8,t:'Beginning of the End',d:'24m',v:''},{n:9,t:'Final Battle',d:'24m',v:''},{n:10,t:'The King',d:'24m',v:''},{n:11,t:'Arise (Finale)',d:'24m',v:''},{n:12,t:'Solo Leveling',d:'24m',v:''},{n:13,t:'Thanks to You',d:'24m',v:''}]}]},
+{id:'jujutsu-kaisen',title:'Jujutsu Kaisen',jp:'Jujutsu Kaisen',r:8.8,y:2020,g:['Action','Supernatural'],img:II+'1171/109222l.jpg',desc:'Yuji Itadori joins Jujutsu Sorcerers to eliminate Ryomen Sukuna.',feat:1,cat:'trending',ep:S([24,23])},
+{id:'aot',title:'Attack on Titan',jp:'Shingeki no Kyojin',r:9.0,y:2013,g:['Action','Drama','Dark'],img:II+'10/47347l.jpg',desc:'Eren vows to cleanse the earth of the giant humanoid Titans.',feat:1,cat:'top',ep:S([25,12,22,16])},
+{id:'demon-slayer',title:'Demon Slayer',jp:'Kimetsu no Yaiba',r:8.6,y:2019,g:['Action','Supernatural'],img:II+'1286/99889l.jpg',desc:'A boy joins the Demon Slayer Corps to cure his sister.',feat:1,cat:'trending',ep:S([26,7,11,8])},
+{id:'frieren',title:"Frieren: Beyond Journey's End",jp:'Sousou no Frieren',r:9.3,y:2023,g:['Fantasy','Adventure','Drama'],img:II+'1015/138006l.jpg',desc:'An elf mage outlives her companions and embarks on a journey of understanding.',cat:'top',feat:1,ep:[{s:1,episodes:E(28)}]},
+{id:'oshi-no-ko',title:'Oshi no Ko',jp:'Oshi no Ko',r:8.7,y:2023,g:['Drama','Mystery'],img:II+'1812/134736l.jpg',desc:'Reborn as an idol\'s children, siblings navigate the dark entertainment industry.',cat:'trending',feat:1,ep:S([11,13])},
+{id:'dandadan',title:'Dandadan',jp:'Dandadan',r:8.5,y:2024,g:['Action','Comedy','Supernatural'],img:II+'1032/142000l.jpg',desc:'A ghost believer and alien believer discover both forces are real.',cat:'trending',ep:[{s:1,episodes:E(12)}]},
+{id:'sakamoto-days',title:'Sakamoto Days',jp:'Sakamoto Days',r:8.3,y:2025,g:['Action','Comedy'],img:II+'1139/142915l.jpg',desc:'A retired hitman runs a convenience store but fights off assassins.',cat:'trending',ep:[{s:1,episodes:E(11)}]},
+{id:'kaiju-no-8',title:'Kaiju No. 8',jp:'Kaiju No. 8',r:8.0,y:2024,g:['Action','Sci-Fi'],img:II+'1379/142600l.jpg',desc:'A man who transforms into a kaiju joins the Defense Force.',cat:'trending',ep:[{s:1,episodes:E(12)}]},
+{id:'one-piece',title:'One Piece',jp:'One Piece',r:8.9,y:1999,g:['Action','Adventure','Comedy'],img:II+'6/73245l.jpg',desc:'Luffy sets off to find One Piece and become King of the Pirates.',cat:'popular',ep:S([20,20,20,20])},
+{id:'naruto-shippuden',title:'Naruto Shippuden',jp:'Naruto Shippuuden',r:8.5,y:2007,g:['Action','Adventure'],img:II+'5/17407l.jpg',desc:'Naruto faces the Akatsuki while searching for Sasuke.',cat:'classic',ep:S([20,20,20,20])},
+{id:'mha',title:'My Hero Academia',jp:'Boku no Hero Academia',r:8.4,y:2016,g:['Action','Superhero'],img:II+'10/78745l.jpg',desc:'A boy born without powers inherits the greatest Quirk.',cat:'popular',ep:S([13,25,25,25])},
+{id:'death-note',title:'Death Note',jp:'Desu Noto',r:9.0,y:2006,g:['Thriller','Dark','Psychological'],img:II+'9/9453l.jpg',desc:'A notebook that kills anyone whose name is written in it.',cat:'top',feat:1,ep:[{s:1,episodes:E(37)}]},
+{id:'fmab',title:'FMA: Brotherhood',jp:'Hagane no Renkinjutsushi',r:9.2,y:2009,g:['Action','Adventure','Fantasy'],img:II+'1208/94745l.jpg',desc:'Two brothers seek the Philosopher\'s Stone to restore their bodies.',cat:'top',ep:S([30,34])},
+{id:'steins-gate',title:'Steins;Gate',jp:'Steins;Gate',r:9.1,y:2011,g:['Sci-Fi','Thriller'],img:II+'5/73199l.jpg',desc:'A mad scientist discovers he can send messages to the past.',cat:'top',ep:[{s:1,episodes:E(24)}]},
+{id:'chainsaw-man',title:'Chainsaw Man',jp:'Chainsaw Man',r:8.5,y:2022,g:['Action','Dark','Horror'],img:II+'1806/126216l.jpg',desc:'Denji merges with his pet devil to become Chainsaw Man.',cat:'trending',ep:[{s:1,episodes:E(12)}]},
+{id:'spy-x-family',title:'Spy x Family',jp:'Spy x Family',r:8.6,y:2022,g:['Action','Comedy','Slice of Life'],img:II+'1441/122795l.jpg',desc:'A spy builds a fake family not knowing his daughter is a telepath.',cat:'popular',ep:S([12,12,8])},
+{id:'dragon-ball-super',title:'Dragon Ball Super',jp:'Dragon Ball Super',r:7.6,y:2015,g:['Action','Adventure'],img:II+'7/74606l.jpg',desc:'Goku faces enemies from other universes.',cat:'classic',ep:S([20,20,20])},
+{id:'hxh',title:'Hunter x Hunter',jp:'Hunter x Hunter (2011)',r:9.1,y:2011,g:['Action','Adventure'],img:II+'1337/99013l.jpg',desc:'Gon takes the Hunter Exam to find his absent father.',cat:'top',ep:S([31,25,20,26])},
+{id:'opm',title:'One Punch Man',jp:'One Punch Man',r:8.7,y:2015,g:['Action','Comedy'],img:II+'12/73235l.jpg',desc:'Saitama can defeat any enemy with one punch.',cat:'popular',ep:S([12,12])},
+{id:'tokyo-ghoul',title:'Tokyo Ghoul',jp:'Tokyo Ghoul',r:7.8,y:2014,g:['Action','Dark','Horror'],img:II+'5/64449l.jpg',desc:'A student transformed into a half-ghoul navigates both worlds.',cat:'dark',ep:S([12,12,12,12])},
+{id:'mob-psycho',title:'Mob Psycho 100',jp:'Mob Psycho 100',r:8.6,y:2016,g:['Action','Comedy'],img:II+'8/80356l.jpg',desc:'An esper tries to live a normal life.',cat:'action',ep:S([12,13,12])},
+{id:'vinland-saga',title:'Vinland Saga',jp:'Vinland Saga',r:8.8,y:2019,g:['Action','Drama','Historical'],img:II+'1500/103005l.jpg',desc:'A Viking boy follows his father\'s killer.',cat:'action',ep:S([24,24])},
+{id:'code-geass',title:'Code Geass',jp:'Code Geass',r:8.9,y:2006,g:['Action','Mecha','Psychological'],img:II+'5/50331l.jpg',desc:'An exiled prince gains absolute obedience and leads a rebellion.',cat:'classic',ep:S([25,25])},
+{id:'cowboy-bebop',title:'Cowboy Bebop',jp:'Cowboy Bebop',r:8.9,y:1998,g:['Action','Sci-Fi'],img:II+'4/19644l.jpg',desc:'Bounty hunters travel through space in 2071.',cat:'classic',ep:[{s:1,episodes:E(26)}]},
+{id:'bleach',title:'Bleach',jp:'Bleach',r:8.2,y:2004,g:['Action','Supernatural'],img:II+'3/40451l.jpg',desc:'Ichigo gains Soul Reaper powers.',cat:'classic',ep:S([20,20,20])},
+{id:'bleach-tybw',title:'Bleach: TYBW',jp:'Sennen Kessen-hen',r:9.1,y:2022,g:['Action','Supernatural'],img:II+'1908/135431l.jpg',desc:'The Quincy army declares war.',cat:'trending',ep:S([13,13])},
+{id:'your-lie-in-april',title:'Your Lie in April',jp:'Shigatsu wa Kimi no Uso',r:8.7,y:2014,g:['Romance','Drama','Music'],img:II+'3/67177l.jpg',desc:'A piano prodigy meets a violinist who changes his life.',cat:'romance',ep:[{s:1,episodes:E(22)}]},
+{id:'toradora',title:'Toradora!',jp:'Toradora!',r:8.1,y:2008,g:['Romance','Comedy'],img:II+'13/22128l.jpg',desc:'A fierce girl and gentle boy team up to confess.',cat:'romance',ep:[{s:1,episodes:E(25)}]},
+{id:'kaguya-sama',title:'Kaguya-sama: Love is War',jp:'Kaguya-sama wa Kokurasetai',r:8.8,y:2019,g:['Romance','Comedy'],img:II+'1295/106551l.jpg',desc:'Two geniuses wage war of wits to confess first.',cat:'romance',ep:S([12,12,12])},
+{id:'horimiya',title:'Horimiya',jp:'Hori miya',r:8.2,y:2021,g:['Romance','Comedy'],img:II+'1695/111486l.jpg',desc:'Two classmates discover each other\'s hidden sides.',cat:'romance',ep:[{s:1,episodes:E(13)}]},
+{id:'fruits-basket',title:'Fruits Basket',jp:'Fruits Basket',r:8.6,y:2019,g:['Romance','Drama'],img:II+'1447/99827l.jpg',desc:'Tohru discovers the Sohma family cursed to transform.',cat:'romance',ep:S([25,25,13])},
+{id:'bocchi-the-rock',title:'Bocchi the Rock!',jp:'Bocchi the Rock!',r:8.8,y:2022,g:['Comedy','Music'],img:II+'1448/127956l.jpg',desc:'A socially anxious guitarist joins a band.',cat:'popular',ep:[{s:1,episodes:E(12)}]},
+{id:'mushoku-tensei',title:'Mushoku Tensei',jp:'Mushoku Tensei',r:8.4,y:2021,g:['Fantasy','Isekai'],img:II+'1530/117776l.jpg',desc:'A jobless man reincarnated in a fantasy world.',cat:'fantasy',ep:S([11,12])},
+{id:'re-zero',title:'Re:Zero',jp:'Re:Zero',r:8.3,y:2016,g:['Fantasy','Thriller','Isekai'],img:II+'8/80627l.jpg',desc:'Subaru can return from death in another world.',cat:'fantasy',ep:S([25,25])},
+{id:'sao',title:'Sword Art Online',jp:'Sword Art Online',r:7.5,y:2012,g:['Action','Fantasy','Isekai'],img:II+'11/39717l.jpg',desc:'Players trapped in a VR MMORPG.',cat:'fantasy',ep:S([25,24,24])},
+{id:'overlord',title:'Overlord',jp:'Overlord',r:8.2,y:2015,g:['Fantasy','Dark','Isekai'],img:II+'7/88021l.jpg',desc:'A player conquers a fantasy world as an undead.',cat:'dark',ep:S([13,13,13,13])},
+{id:'black-clover',title:'Black Clover',jp:'Black Clover',r:8.1,y:2017,g:['Action','Fantasy'],img:II+'2/88336l.jpg',desc:'Asta, born without magic, dreams of becoming Wizard King.',cat:'action',ep:S([25,25,20])},
+{id:'jjba',title:"JoJo's Bizarre Adventure",jp:"JoJo no Kimyou na Bouken",r:8.7,y:2012,g:['Action','Supernatural'],img:II+'3/40651l.jpg',desc:'The Joestar family battles supernatural enemies.',cat:'action',ep:S([26,26,39,39])},
+{id:'parasyte',title:'Parasyte',jp:'Kiseijuu',r:8.4,y:2014,g:['Action','Sci-Fi','Horror'],img:II+'3/73178l.jpg',desc:'A student survives when a parasitic alien fails.',cat:'dark',ep:[{s:1,episodes:E(24)}]},
+{id:'made-in-abyss',title:'Made in Abyss',jp:'Made in Abyss',r:8.8,y:2017,g:['Fantasy','Adventure','Dark'],img:II+'6/86733l.jpg',desc:'A girl descends into a mysterious chasm.',cat:'dark',ep:S([13,12])},
+{id:'psycho-pass',title:'Psycho-Pass',jp:'Psycho-Pass',r:8.5,y:2012,g:['Sci-Fi','Thriller'],img:II+'5/43399l.jpg',desc:'A system predicts criminal intent.',cat:'dark',ep:S([22,11,8])},
+{id:'death-parade',title:'Death Parade',jp:'Death Parade',r:8.3,y:2015,g:['Psychological','Drama'],img:II+'5/71553l.jpg',desc:'After death, pairs play games for their souls\' fate.',cat:'dark',ep:[{s:1,episodes:E(12)}]},
+{id:'monster',title:'Monster',jp:'Monster',r:8.8,y:2004,g:['Psychological','Thriller'],img:II+'5/73099l.jpg',desc:'A surgeon must stop the killer he saved.',cat:'dark',ep:S([20,14,14])},
+{id:'hajime-no-ippo',title:'Hajime no Ippo',jp:'Hajime no Ippo',r:8.8,y:2000,g:['Sports','Drama'],img:II+'4/86334l.jpg',desc:'A shy student discovers boxing.',cat:'sports',ep:S([25,26,25])},
+{id:'slam-dunk',title:'Slam Dunk',jp:'Slam Dunk',r:8.5,y:1993,g:['Sports','Comedy'],img:II+'6/73148l.jpg',desc:'A delinquent joins the basketball team.',cat:'sports',ep:S([25,25])},
+{id:'haikyuu',title:'Haikyuu!!',jp:'Haikyuu!!',r:8.7,y:2014,g:['Sports','Drama'],img:II+'7/76014l.jpg',desc:'A short volleyball player aims for nationals.',cat:'sports',ep:S([25,25,10,25])},
+{id:'blue-lock',title:'Blue Lock',jp:'Blue Lock',r:8.0,y:2022,g:['Sports','Psychological'],img:II+'1258/126627l.jpg',desc:'300 strikers compete to become the greatest.',cat:'sports',ep:[{s:1,episodes:E(24)}]},
+{id:'megalobox',title:'Megalo Box',jp:'Megalo Box',r:8.2,y:2018,g:['Sports','Sci-Fi'],img:II+'1149/95900l.jpg',desc:'An underground fighter enters the elite tournament.',cat:'sports',ep:[{s:1,episodes:E(13)}]},
+{id:'mushishi',title:'Mushishi',jp:'Mushishi',r:8.7,y:2005,g:['Fantasy','Slice of Life'],img:II+'2/73862l.jpg',desc:'A Mushi Master helps people affected by ethereal creatures.',cat:'fantasy',ep:S([26,10])},
+{id:'dr-stone',title:'Dr. Stone',jp:'Dr. Stone',r:8.3,y:2019,g:['Adventure','Sci-Fi'],img:II+'1613/102576l.jpg',desc:'A genius uses science to rebuild civilization.',cat:'popular',ep:S([24,11,11])},
+{id:'gintama',title:'Gintama',jp:'Gintama',r:9.0,y:2006,g:['Action','Comedy','Sci-Fi'],img:II+'4/50361l.jpg',desc:'A samurai runs an odd-jobs business.',cat:'classic',ep:S([20,20,20])},
+{id:'fate-ubw',title:'Fate/stay night: UBW',jp:'Fate/stay night: UBW',r:8.3,y:2014,g:['Action','Fantasy'],img:II+'6/76049l.jpg',desc:'Seven mages for a Holy Grail War.',cat:'fantasy',ep:[{s:1,episodes:E(25)}]},
+{id:'fate-zero',title:'Fate/Zero',jp:'Fate/Zero',r:8.5,y:2011,g:['Action','Fantasy','Dark'],img:II+'2/73249l.jpg',desc:'The prequel Holy Grail War.',cat:'dark',ep:S([13,12])},
+{id:'berserk',title:'Berserk (1997)',jp:'Berserk',r:8.8,y:1997,g:['Action','Dark','Fantasy'],img:II+'1/2050l.jpg',desc:'A lone mercenary seeks revenge.',cat:'dark',ep:[{s:1,episodes:E(25)}]},
+{id:'clannad',title:'Clannad',jp:'Clannad',r:8.4,y:2007,g:['Romance','Drama'],img:II+'1804/95033l.jpg',desc:'A delinquent learns about family and love.',cat:'romance',ep:S([23,24])},
+{id:'angel-beats',title:'Angel Beats!',jp:'Angel Beats!',r:8.2,y:2010,g:['Action','Drama'],img:II+'10/22061l.jpg',desc:'Students fight in the afterlife.',cat:'romance',ep:[{s:1,episodes:E(13)}]},
+{id:'kono-suba',title:'KonoSuba',jp:'Kono Subarashii Sekai ni Shukufuku wo!',r:8.2,y:2016,g:['Comedy','Fantasy','Isekai'],img:II+'8/77831l.jpg',desc:'A boy with an incompetent goddess and explosion mage.',cat:'fantasy',ep:S([10,10])},
+{id:'tensura',title:'That Time I Got Reincarnated as a Slime',jp:'Tensei Shitara Slime Datta Ken',r:8.0,y:2018,g:['Fantasy','Isekai'],img:II+'1062/117856l.jpg',desc:'A man reborn as a slime builds a nation.',cat:'fantasy',ep:S([24,12,24])},
+{id:'shield-hero',title:'The Rising of the Shield Hero',jp:'Tate no Yuusha no Nariagari',r:7.9,y:2019,g:['Fantasy','Isekai','Drama'],img:II+'1490/101365l.jpg',desc:'Betrayed, the Shield Hero builds strength.',cat:'fantasy',ep:S([25,25,12])},
+{id:'hells-paradise',title:"Hell's Paradise",jp:'Jigokuraku',r:8.1,y:2023,g:['Action','Dark'],img:II+'1875/134649l.jpg',desc:'Death-row inmates search for immortality.',cat:'dark',ep:[{s:1,episodes:E(13)}]},
+{id:'mashle',title:'Mashle',jp:'Mashle',r:7.9,y:2023,g:['Action','Comedy','Fantasy'],img:II+'1992/138022l.jpg',desc:'A boy without magic uses strength.',cat:'action',ep:S([12,12])},
+{id:'wind-breaker',title:'Wind Breaker',jp:'Wind Breaker',r:7.9,y:2024,g:['Action','Drama'],img:II+'1987/138851l.jpg',desc:'A fighter becomes his school\'s protector.',cat:'action',ep:[{s:1,episodes:E(13)}]},
+{id:'golden-kamuy',title:'Golden Kamuy',jp:'Golden Kamuy',r:8.4,y:2018,g:['Action','Historical'],img:II+'3/88634l.jpg',desc:'A veteran and Ainu girl hunt for gold.',cat:'action',ep:S([12,12,12,13])},
+{id:'dorohedoro',title:'Dorohedoro',jp:'Dorohedoro',r:8.3,y:2020,g:['Action','Dark','Fantasy'],img:II+'1740/105633l.jpg',desc:'A reptile-headed man hunts sorcerers.',cat:'dark',ep:S([12,12])},
+{id:'tokyo-revengers',title:'Tokyo Revengers',jp:'Tokyo Revengers',r:7.8,y:2021,g:['Action','Drama','Thriller'],img:II+'1839/122012l.jpg',desc:'A loser time-travels through Tokyo gangs.',cat:'action',ep:S([24,13,12])},
+{id:'fairy-tail',title:'Fairy Tail',jp:'Fairy Tail',r:7.7,y:2009,g:['Action','Fantasy'],img:II+'5/18179l.jpg',desc:'A celestial wizard joins the Fairy Tail guild.',cat:'classic',ep:S([20,20,20])},
+{id:'rurouni-kenshin',title:'Rurouni Kenshin (2023)',jp:'Rurouni Kenshin',r:8.4,y:2023,g:['Action','Historical'],img:II+'1972/138188l.jpg',desc:'A former assassin protects Meiji Japan.',cat:'action',ep:[{s:1,episodes:E(24)}]},
+{id:'pluto',title:'Pluto',jp:'Pluto',r:8.6,y:2023,g:['Sci-Fi','Thriller','Dark'],img:II+'1029/135428l.jpg',desc:'A detective investigates robot murders.',cat:'dark',ep:[{s:1,episodes:E(8)}]},
+{id:'cyberpunk-edge',title:'Cyberpunk: Edgerunners',jp:'Cyberpunk: Edgerunners',r:8.5,y:2022,g:['Action','Sci-Fi','Dark'],img:II+'1441/127974l.jpg',desc:'A street kid becomes a cyberpunk mercenary.',cat:'dark',ep:[{s:1,episodes:E(10)}]},
+{id:'odd-taxi',title:'Odd Taxi',jp:'Odd Taxi',r:8.7,y:2021,g:['Mystery','Drama'],img:II+'1981/113348l.jpg',desc:'A walrus taxi driver in a missing persons case.',cat:'top',ep:[{s:1,episodes:E(13)}]},
+{id:'baccano',title:'Baccano!',jp:'Baccano!',r:8.3,y:2007,g:['Action','Mystery'],img:II+'1/24951l.jpg',desc:'1930s America with immortals.',cat:'classic',ep:[{s:1,episodes:E(13)}]},
+{id:'durarara',title:'Durarara!!',jp:'Durarara!!',r:8.2,y:2010,g:['Action','Mystery'],img:II+'10/22061l.jpg',desc:'Supernatural forces collide in Ikebukuro.',cat:'action',ep:S([24,12])},
+{id:'black-lagoon',title:'Black Lagoon',jp:'Black Lagoon',r:8.4,y:2006,g:['Action','Dark'],img:II+'12/79031l.jpg',desc:'A businessman joins mercenaries.',cat:'dark',ep:S([12,12])},
+{id:'bunny-senpai',title:'Bunny Girl Senpai',jp:'Seishun Buta Yarou',r:8.3,y:2018,g:['Romance','Supernatural'],img:II+'1301/99195l.jpg',desc:'A teen helps girls with Adolescence Syndrome.',cat:'romance',ep:[{s:1,episodes:E(13)}]},
+{id:'your-name',title:'Your Name',jp:'Kimi no Na wa',r:9.0,y:2016,g:['Romance','Fantasy'],img:II+'5/87048l.jpg',desc:'Two strangers discover they swap bodies.',cat:'romance',ep:[{s:1,episodes:[{n:1,t:'Movie',d:'106m',v:''}]}]},
+{id:'spirited-away',title:'Spirited Away',jp:'Sen to Chihiro no Kamikakushi',r:9.4,y:2001,g:['Fantasy','Adventure'],img:II+'6/79597l.jpg',desc:'A girl enters a world of spirits.',cat:'top',ep:[{s:1,episodes:[{n:1,t:'Movie',d:'125m',v:''}]}]},
+{id:'princess-mononoke',title:'Princess Mononoke',jp:'Mononoke Hime',r:9.2,y:1997,g:['Fantasy','Action'],img:II+'4/19930l.jpg',desc:'A prince seeks a cure amid spirits.',cat:'top',ep:[{s:1,episodes:[{n:1,t:'Movie',d:'134m',v:''}]}]},
+{id:'a-silent-voice',title:'A Silent Voice',jp:'Koe no Katachi',r:8.9,y:2016,g:['Drama','Romance'],img:II+'1122/96435l.jpg',desc:'A former bully seeks the deaf girl he tormented.',cat:'romance',ep:[{s:1,episodes:[{n:1,t:'Movie',d:'130m',v:''}]}]},
+{id:'violet-evergarden',title:'Violet Evergarden',jp:'Violet Evergarden',r:8.7,y:2018,g:['Drama','Fantasy'],img:II+'1795/95088l.jpg',desc:'A soldier learns emotions by writing letters.',cat:'romance',ep:[{s:1,episodes:E(13)}]},
+{id:'weathering',title:'Weathering with You',jp:'Tenki no Ko',r:8.3,y:2019,g:['Romance','Fantasy'],img:II+'1880/101146l.jpg',desc:'A boy meets a girl who controls weather.',cat:'romance',ep:[{s:1,episodes:[{n:1,t:'Movie',d:'112m',v:''}]}]},
+{id:'akira',title:'Akira',jp:'Akira',r:8.6,y:1988,g:['Action','Sci-Fi','Dark'],img:II+'1269/109377l.jpg',desc:'Dystopian Neo-Tokyo with telekinetic powers.',cat:'classic',ep:[{s:1,episodes:[{n:1,t:'Movie',d:'124m',v:''}]}]},
+{id:'ghost-shell',title:'Ghost in the Shell',jp:'Koukaku Kidoutai',r:8.6,y:1995,g:['Sci-Fi','Action'],img:II+'7/86828l.jpg',desc:'A cyborg officer hunts a mysterious hacker.',cat:'classic',ep:[{s:1,episodes:[{n:1,t:'Movie',d:'83m',v:''}]}]},
+{id:'neon-genesis',title:'Neon Genesis Evangelion',jp:'Shin Seiki Evangelion',r:8.3,y:1995,g:['Action','Mecha','Psychological'],img:II+'5/50331l.jpg',desc:'Teenagers pilot mechs to fight angels.',cat:'classic',ep:[{s:1,episodes:E(26)}]},
+{id:'erased',title:'ERASED',jp:'Boku dake ga Inai Machi',r:8.4,y:2016,g:['Mystery','Thriller'],img:II+'10/77957l.jpg',desc:'A man time-travels to prevent a murder.',cat:'dark',ep:[{s:1,episodes:E(12)}]},
+{id:'samurai-champloo',title:'Samurai Champloo',jp:'Samurai Champloo',r:8.6,y:2004,g:['Action','Historical'],img:II+'1375/121599l.jpg',desc:'A girl and two samurai travel Edo-era Japan.',cat:'classic',ep:[{s:1,episodes:E(26)}]},
+{id:'hellsing',title:'Hellsing Ultimate',jp:'Hellsing Ultimate',r:8.5,y:2006,g:['Action','Dark','Horror'],img:II+'1/2050l.jpg',desc:'Hellsing fights vampires with Alucard.',cat:'dark',ep:[{s:1,episodes:E(10)}]},
+{id:'kaiji',title:'Kaiji',jp:'Gyakkyou Burai Kaiji',r:8.4,y:2007,g:['Psychological','Thriller'],img:II+'4/24788l.jpg',desc:'Life-or-death gambling.',cat:'dark',ep:[{s:1,episodes:E(26)}]},
+{id:'promised-neverland',title:'The Promised Neverland',jp:'Yakusoku no Neverland',r:8.6,y:2019,g:['Thriller','Dark'],img:II+'1830/118780l.jpg',desc:'Orphaned children plot an escape.',cat:'dark',ep:S([12,11])},
+{id:'cote',title:'Classroom of the Elite',jp:'Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e',r:8.0,y:2017,g:['Psychological','Drama'],img:II+'5/85643l.jpg',desc:'Students discover a hidden hierarchy.',cat:'dark',ep:S([12,13])},
+{id:'kingdom',title:'Kingdom',jp:'Kingdom',r:8.2,y:2012,g:['Action','Historical'],img:II+'12/40753l.jpg',desc:'An orphan aims to become the greatest general.',cat:'action',ep:S([20,20,20])},
+{id:'shangri-la',title:'Shangri-La Frontier',jp:'Shangri-La Frontier',r:7.8,y:2023,g:['Action','Fantasy','Isekai'],img:II+'1500/139929l.jpg',desc:'A gamer takes on a legendary VRMMO.',cat:'action',ep:[{s:1,episodes:E(25)}]},
+{id:'dandadan-s2',title:'Dandadan S2',jp:'Dandadan S2',r:8.6,y:2025,g:['Action','Comedy'],img:II+'1032/142000l.jpg',desc:'More bizarre threats.',cat:'new',ep:[{s:1,episodes:E(12)}]},
+{id:'sakamoto-s2',title:'Sakamoto Days S2',jp:'Sakamoto Days S2',r:8.4,y:2025,g:['Action','Comedy'],img:II+'1139/142915l.jpg',desc:'New assassins.',cat:'new',ep:[{s:1,episodes:E(12)}]},
+{id:'sl-arc',title:'Solo Leveling: Arise',jp:'Solo Leveling: Arise',r:8.8,y:2025,g:['Action','Fantasy'],img:II+'1402/138270l.jpg',desc:'Shadow Monarch continuation.',cat:'new',ep:[{s:1,episodes:E(13)}]},
+{id:'blue-lock-s2',title:'Blue Lock S2',jp:'Blue Lock S2',r:8.1,y:2025,g:['Sports','Psychological'],img:II+'1258/126627l.jpg',desc:'Neo Egoist League.',cat:'new',ep:[{s:1,episodes:E(14)}]},
+{id:'wb-s2',title:'Wind Breaker S2',jp:'Wind Breaker S2',r:8.0,y:2025,g:['Action','Drama'],img:II+'1987/138851l.jpg',desc:'New rival gangs.',cat:'new',ep:[{s:1,episodes:E(13)}]},
+{id:'haikyuu-movie',title:'Haikyuu!! Movie',jp:'Haikyuu!! Movie',r:8.5,y:2024,g:['Sports','Drama'],img:II+'7/76014l.jpg',desc:'Karasuno vs Nekoma.',cat:'new',ep:[{s:1,episodes:[{n:1,t:'Movie',d:'90m',v:''}]}]},
+{id:'op-film',title:'One Piece Film: Red',jp:'One Piece Film: Red',r:7.5,y:2022,g:['Action','Adventure'],img:II+'6/73245l.jpg',desc:'Straw Hats attend Uta\'s concert.',cat:'popular',ep:[{s:1,episodes:[{n:1,t:'Movie',d:'115m',v:''}]}]},
+{id:'boruto',title:'Boruto',jp:'Boruto',r:7.2,y:2017,g:['Action','Adventure'],img:II+'5/84548l.jpg',desc:'Naruto\'s son carves his own path.',cat:'popular',ep:S([20,20,20])},
+{id:'wistoria',title:'Wistoria: Wand and Sword',jp:'Wistoria',r:7.6,y:2024,g:['Fantasy','Action'],img:II+'1530/117776l.jpg',desc:'A boy without magic fights with a sword.',cat:'fantasy',ep:[{s:1,episodes:E(12)}]},
+{id:'rising-impact',title:'Rising Impact',jp:'Rising Impact',r:7.4,y:2024,g:['Sports','Comedy'],img:II+'7/76014l.jpg',desc:'A boy discovers golf talent.',cat:'sports',ep:[{s:1,episodes:E(12)}]},
+{id:'hataraku-s3',title:'Devil is a Part-Timer! S3',jp:'Hataraku Maou-sama! S3',r:7.6,y:2025,g:['Comedy','Fantasy'],img:II+'8/77831l.jpg',desc:'Maou balances work and demon politics.',cat:'new',ep:[{s:1,episodes:E(12)}]},
+{id:'mairimashita-s4',title:'Iruma-kun S4',jp:'Mairimashita! S4',r:7.9,y:2025,g:['Comedy','Fantasy'],img:II+'1062/117856l.jpg',desc:'Iruma\'s fourth year.',cat:'new',ep:[{s:1,episodes:E(12)}]},
+{id:'redline',title:'Redline',jp:'Redline',r:8.0,y:2009,g:['Action','Sci-Fi','Sports'],img:II+'12/25540l.jpg',desc:'The galaxy\'s most dangerous race.',cat:'sports',ep:[{s:1,episodes:[{n:1,t:'Movie',d:'102m',v:''}]}]},
+{id:'sword-stranger',title:'Sword of the Stranger',jp:'Stranger: Mukou Hadan',r:8.1,y:2007,g:['Action','Historical'],img:II+'9/87069l.jpg',desc:'A ronin protects a boy from Ming warriors.',cat:'action',ep:[{s:1,episodes:[{n:1,t:'Movie',d:'103m',v:''}]}]},
+{id:'trigun-stampede',title:'Trigun Stampede',jp:'Trigun Stampede',r:8.2,y:2023,g:['Action','Sci-Fi'],img:II+'4/19644l.jpg',desc:'Modern remake of Trigun.',cat:'action',ep:[{s:1,episodes:E(12)}]},
+{id:'id-invaded',title:'ID: Invaded',jp:'ID:INVADED',r:8.0,y:2020,g:['Sci-Fi','Mystery'],img:II+'1505/106640l.jpg',desc:'A detective enters killers\' minds.',cat:'dark',ep:[{s:1,episodes:E(13)}]},
+{id:'tonikawa',title:'Tonikawa: Over the Moon',jp:'Tonikawa',r:7.9,y:2020,g:['Romance','Comedy'],img:II+'1615/109530l.jpg',desc:'A boy marries a mysterious girl.',cat:'romance',ep:S([12,12])},
+{id:'sk8',title:'SK8 the Infinity',jp:'SK8 the Infinity',r:7.9,y:2021,g:['Sports','Comedy'],img:II+'1993/117549l.jpg',desc:'Underground skateboard race.',cat:'sports',ep:[{s:1,episodes:E(12)}]},
+{id:'deca-dence',title:'Deca-Dence',jp:'Deca-Dence',r:7.9,y:2020,g:['Action','Sci-Fi'],img:II+'1785/135531l.jpg',desc:'A tank girl fights aliens.',cat:'action',ep:[{s:1,episodes:E(12)}]},
+{id:'science-fell',title:'Science Fell in Love',jp:'Rikekoi',r:7.6,y:2020,g:['Romance','Comedy'],img:II+'1868/109543l.jpg',desc:'Scientists prove love through experiments.',cat:'romance',ep:S([12,12])}
+];
+
+// ===== NOW ALL FUNCTIONS =====
+var PH_P="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='900'%3E%3Crect width='600' height='900' fill='%230a0a0a'/%3E%3Ccircle cx='300' cy='400' r='40' fill='none' stroke='%231a1a1a' stroke-width='1.5'/%3E%3Cpolygon points='290,388 310,400 290,412' fill='%231a1a1a'/%3E%3C/svg%3E";
+var PH_T="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='124'%3E%3Crect width='220' height='124' fill='%230a0a0a'/%3E%3Ctext x='110' y='67' text-anchor='middle' fill='%231a1a1a' font-family='monospace' font-size='12'%3EEP%3C/text%3E%3C/svg%3E";
+
+function toast(m,ic,cl){ic=ic||'mdi:check-circle';cl=cl||'var(--neon)';var c=document.getElementById('tC'),t=document.createElement('div');t.className='toast';t.innerHTML='<iconify-icon icon="'+ic+'" style="color:'+cl+';font-size:.95rem;flex-shrink:0"></iconify-icon><span>'+m+'</span>';c.appendChild(t);setTimeout(function(){t.classList.add('out');setTimeout(function(){t.remove()},300)},2800)}
+
+function iErr(img){if(img.dataset.done==='1')return;var orig=img.dataset.orig||img.src;var step=parseInt(img.dataset.step||'0');if(step===0){img.dataset.step='1';img.dataset.orig=orig;img.src=orig.replace(/\/\d+l\.jpg/,'.jpg');return}if(step===1){img.dataset.step='2';img.src=orig;return}img.dataset.done='1';img.src=img.dataset.thumb==='1'?PH_T:PH_P}
+
+function epCode(si,ei){return(si+1)+'x'+ei}
+function totalEps(a){return a.ep.reduce(function(s,sn){return s+sn.episodes.length},0)}
+
+// ===== ANIMESALT =====
+var SL={'solo-leveling':'solo-leveling','jujutsu-kaisen':'jujutsu-kaisen','aot':'attack-on-titan','demon-slayer':'demon-slayer','one-piece':'one-piece','naruto-shippuden':'naruto-shippuden','mha':'my-hero-academia','death-note':'death-note','fmab':'fullmetal-alchemist-brotherhood','steins-gate':'steins-gate','chainsaw-man':'chainsaw-man','spy-x-family':'spy-x-family','dragon-ball-super':'dragon-ball-super','hxh':'hunter-x-hunter-2011','opm':'one-punch-man','tokyo-ghoul':'tokyo-ghoul','mob-psycho':'mob-psycho-100','vinland-saga':'vinland-saga','code-geass':'code-geass','cowboy-bebop':'cowboy-bebop','bleach':'bleach','bleach-tybw':'bleach-thousand-year-blood-war','your-lie-in-april':'your-lie-in-april','toradora':'toradora','kaguya-sama':'kaguya-sama-love-is-war','horimiya':'horimiya','fruits-basket':'fruits-basket','bocchi-the-rock':'bocchi-the-rock','mushoku-tensei':'mushoku-tensei','re-zero':'re-zero-starting-life-in-another-world','sao':'sword-art-online','overlord':'overlord','black-clover':'black-clover','jjba':'jojos-bizarre-adventure','parasyte':'parasyte-the-maxim','made-in-abyss':'made-in-abyss','psycho-pass':'psycho-pass','death-parade':'death-parade','monster':'monster','kaiji':'kaiji','hajime-no-ippo':'hajime-no-ippo','slam-dunk':'slam-dunk','haikyuu':'haikyuu','blue-lock':'blue-lock','megalobox':'megalo-box','mushishi':'mushishi','dr-stone':'dr-stone','gintama':'gintama','fate-ubw':'fate-stay-night-unlimited-blade-works','fate-zero':'fate-zero','berserk':'berserk','clannad':'clannad','angel-beats':'angel-beats','kono-suba':'konosuba','tensura':'that-time-i-got-reincarnated-as-a-slime','shield-hero':'the-rising-of-the-shield-hero','hells-paradise':'hells-paradise-jigokuraku','dandadan':'dandadan','frieren':'frieren-beyond-journeys-end','oshi-no-ko':'oshi-no-ko','shangri-la':'shangri-la-frontier','mashle':'mashle-magic-and-muscles','sakamoto-days':'sakamoto-days','kaiju-no-8':'kaiju-no-8','wind-breaker':'wind-breaker','golden-kamuy':'golden-kamuy','dorohedoro':'dorohedoro','tokyo-revengers':'tokyo-revengers','fairy-tail':'fairy-tail','rurouni-kenshin':'rurouni-kenshin','pluto':'pluto','cyberpunk-edge':'cyberpunk-edgerunners','odd-taxi':'odd-taxi','baccano':'baccano','durarara':'durarara','black-lagoon':'black-lagoon','bunny-senpai':'rascal-does-not-dream-of-bunny-girl-senpai','your-name':'your-name','spirited-away':'spirited-away','princess-mononoke':'princess-mononoke','a-silent-voice':'a-silent-voice','violet-evergarden':'violet-evergarden','weathering':'weathering-with-you','akira':'akira','ghost-shell':'ghost-in-the-shell','neon-genesis':'neon-genesis-evangelion','erased':'erased','samurai-champloo':'samurai-champloo','hellsing':'hellsing-ultimate','promised-neverland':'the-promised-neverland','cote':'classroom-of-the-elite','kingdom':'kingdom','dandadan-s2':'dandadan','sakamoto-s2':'sakamoto-days','sl-arc':'solo-leveling','blue-lock-s2':'blue-lock','wb-s2':'wind-breaker','haikyuu-movie':'haikyuu-the-movie','op-film':'one-piece-film-red','boruto':'boruto-naruto-next-generations','wistoria':'wistoria-wand-and-sword','rising-impact':'rising-impact','hataraku-s3':'the-devil-is-a-part-timer','mairimashita-s4':'mairimashita-iruma-kun','redline':'redline','sword-stranger':'sword-of-the-stranger','trigun-stampede':'trigun-stampede','id-invaded':'id-invaded','tonikawa':'tonikawa-over-the-moon-for-you','sk8':'sk8-the-infinity','deca-dence':'deca-dence','science-fell':'science-fell-in-love'};
+
+function getASUrl(id,si,ei){return'https://animesalt.ac/episode/'+(SL[id]||id)+'-'+epCode(si,ei)+'/'}
+var curSrc=0;
+var SRC_N=['AnimeSalt','VidSrc','Backup'];
+function getVUrl(a,si,ei,s){if(s===0)return getASUrl(a.id,si,ei);return'https://vidsrc.xyz/embed/movie/614933'}
+
+// ===== LOADER =====
+(function(){var c=document.getElementById('ldPt');for(var i=0;i<15;i++){var p=document.createElement('div');p.className='ld-pi';p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*3+'s';c.appendChild(p)}})();
+(function(){var b=document.getElementById('ldB'),p=document.getElementById('ldP'),v=0;var iv=setInterval(function(){v+=Math.random()*18+5;if(v>=100){v=100;clearInterval(iv);setTimeout(function(){document.getElementById('loader').classList.add('hide')},300)}b.style.width=v+'%';p.textContent=Math.round(v)+'%'},180)})();
+
+// ===== PARTICLES =====
+(function(){var c=document.getElementById('pBg'),x=c.getContext('2d'),w,h,pts=[];function rz(){w=c.width=innerWidth;h=c.height=innerHeight}rz();addEventListener('resize',rz);for(var i=0;i<30;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.2+.4});(function dr(){x.clearRect(0,0,w,h);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fillStyle='rgba(0,255,153,.35)';x.fill()}requestAnimationFrame(dr)})()})();
+addEventListener('scroll',function(){document.getElementById('navbar').classList.toggle('scrolled',scrollY>50)});
+
+// ===== SETTINGS =====
+function gSet(){try{return JSON.parse(localStorage.getItem('av-s'))||{autoplay:false,src:'0'}}catch(e){return{autoplay:false,src:'0'}}}
+function svSet(k,v){var s=gSet();s[k]=v;localStorage.setItem('av-s',JSON.stringify(s))}
+function ldSet(){var s=gSet();document.getElementById('sAutoplay').checked=s.autoplay;document.getElementById('sSrc').value=s.src;curSrc=parseInt(s.src);updStor()}
+function updStor(){var t=0;for(var k in localStorage)t+=localStorage[k].length;var kb=(t/1024).toFixed(1);var pct=Math.min(100,(t/5242880)*100);document.getElementById('storBar').style.width=pct+'%';document.getElementById('storTxt').textContent=kb+' KB / 5 MB'}
+
+// ===== PANELS =====
+function openP(n){document.getElementById('p-'+n).classList.add('open');document.body.style.overflow='hidden';if(n==='history')bldHist();if(n==='notes')ldNote();if(n==='settings')ldSet();if(n==='rules')bldRules()}
+function closeP(n){document.getElementById('p-'+n).classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('.gpm').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)closeP(m.id.replace('p-',''))})});
+
+// ===== RULES =====
+function bldRules(){var rules=['Respect all users — no harassment or discrimination','No spoilers without warning tags','Videos sourced from AnimeSalt — we don\'t host content','Report issues via Support panel, don\'t spam','Disable ad blockers if videos won\'t load','One account per person, no sharing','You must be 13+ to use this platform','DMCA: Contact Animetubepro@proton.me','Don\'t bypass restrictions maliciously','Enjoy anime responsibly — take breaks!'];var h='';for(var i=0;i<rules.length;i++){h+='<div class="rule-item"><div class="rule-num">'+(i<9?'0':'')+(i+1)+'</div><div class="rule-text">'+rules[i]+'</div></div>'}document.getElementById('rulesBody').innerHTML=h}
+
+// ===== NOTES =====
+function ldNote(){var n=localStorage.getItem('av-n')||'';document.getElementById('noteArea').value=n;document.getElementById('nCnt').textContent=n.length+' chars'}
+function saveNote(){var n=document.getElementById('noteArea').value;localStorage.setItem('av-n',n);document.getElementById('nCnt').textContent=n.length+' chars';var s=document.getElementById('nSave');s.style.opacity='1';setTimeout(function(){s.style.opacity='0'},1500);toast('Note saved!','mdi:notebook-check')}
+function clearNote(){document.getElementById('noteArea').value='';localStorage.removeItem('av-n');document.getElementById('nCnt').textContent='0 chars';toast('Note cleared','mdi:delete','var(--red)')}
+document.addEventListener('input',function(e){if(e.target.id==='noteArea')document.getElementById('nCnt').textContent=e.target.value.length+' chars'});
+
+// ===== HISTORY =====
+function addHist(id,si,ei){var h=JSON.parse(localStorage.getItem('av-h')||'[]');h=h.filter(function(x){return!(x.id===id&&x.si===si&&x.ei===ei)});h.unshift({id:id,si:si,ei:ei,t:Date.now()});if(h.length>80)h=h.slice(0,80);localStorage.setItem('av-h',JSON.stringify(h));updBdg()}
+function updBdg(){var h=JSON.parse(localStorage.getItem('av-h')||'[]');var b=document.getElementById('hBdg');if(h.length>0){b.style.display='flex';b.textContent=h.length>99?'99+':h.length}else b.style.display='none'}
+function bldHist(){var h=JSON.parse(localStorage.getItem('av-h')||'[]');var el=document.getElementById('histBody');if(!h.length){el.innerHTML='<div style="text-align:center;padding:30px;color:var(--text3)"><iconify-icon icon="mdi:history" style="font-size:2.5rem;display:block;margin-bottom:10px;opacity:.3"></iconify-icon>No history yet</div>';return}el.innerHTML=h.map(function(item,i){var a=DB.find(function(x){return x.id===item.id});if(!a)return'';var code=epCode(item.si,item.ei);var time=new Date(item.t).toLocaleString();return'<div class="hi"><img src="'+a.img+'" loading="lazy" onerror="iErr(this)" alt=""><div class="hf"><h4>'+a.title+'</h4><p>'+code+' · '+time+'</p></div><button class="hx" onclick="rmHist('+i+')" title="Remove"><iconify-icon icon="mdi:close"></iconify-icon></button></div>'}).join('')}
+function rmHist(i){var h=JSON.parse(localStorage.getItem('av-h')||'[]');h.splice(i,1);localStorage.setItem('av-h',JSON.stringify(h));bldHist();updBdg();toast('Removed','mdi:delete','var(--orange)')}
+function clearHist(){localStorage.removeItem('av-h');bldHist();updBdg();toast('History cleared','mdi:delete-sweep','var(--red)')}
+function exportHist(){var h=JSON.parse(localStorage.getItem('av-h')||'[]');if(!h.length){toast('No history','mdi:information','var(--orange)');return}var txt=h.map(function(item){var a=DB.find(function(x){return x.id===item.id});return a?a.title+' - '+epCode(item.si,item.ei)+' - '+new Date(item.t).toLocaleString():'Unknown'}).join('\n');var b=new Blob([txt],{type:'text/plain'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='Anime Tube Pro-history.txt';a.click();URL.revokeObjectURL(u);toast('Exported!','mdi:download','var(--blue)')}
+function clearAll(){if(!confirm('Delete ALL data?\n\n• History\n• Continue Watching\n• Notes\n• Settings\n\nCannot be undone!'))return;localStorage.clear();bldHist();updBdg();bldSec();ldSet();toast('All data cleared','mdi:nuke','var(--red)')}
+
+// ===== NAV =====
+var CATS=['Home','Trending','New','Popular','Top Rated','Action','Fantasy','Romance','Sports','Dark','Classic'];
+var navL=document.getElementById('navL'),mM=document.getElementById('mM');
+var NAV_ICONS=['mdi:home','mdi:fire','mdi:new-box','mdi:star','mdi:crown','mdi:sword-cross','mdi:magic-staff','mdi:heart','mdi:basketball','mdi:skull','mdi:movie-open'];
+CATS.forEach(function(c,i){var b=document.createElement('button');b.textContent=c;b.onclick=function(){document.querySelectorAll('.nls button,.mm button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');mM.classList.remove('open');if(i===0)scrollTo({top:0,behavior:'smooth'});else{var s=document.getElementById('sec-'+c.toLowerCase().replace(/\s/g,'-'));if(s)s.scrollIntoView({behavior:'smooth',block:'start'})}};navL.appendChild(b);var mb=document.createElement('button');mb.innerHTML='<iconify-icon icon="'+NAV_ICONS[i]+'"></iconify-icon> '+c;mb.onclick=b.onclick;mM.appendChild(mb)});
+[{t:'Rules',i:'mdi:shield-check',p:'rules'},{t:'Notes',i:'mdi:notebook-edit',p:'notes'},{t:'History',i:'mdi:history',p:'history'},{t:'Support',i:'mdi:headset',p:'support'},{t:'Settings',i:'mdi:cog',p:'settings'}].forEach(function(x){var mb=document.createElement('button');mb.innerHTML='<iconify-icon icon="'+x.i+'"></iconify-icon> '+x.t;mb.onclick=function(){mM.classList.remove('open');openP(x.p)};mM.appendChild(mb)});
+document.getElementById('hBtn').onclick=function(){mM.classList.toggle('open')};
+
+// ===== HERO =====
+var heroA=DB.filter(function(a){return a.feat});var hI=0;
+var hHTML='';heroA.forEach(function(a,i){hHTML+='<div class="hs'+(i===0?' active':'')+'"><img src="'+a.img+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async" onerror="iErr(this)" alt="'+a.title+'"><div class="hg"></div><div class="hc"><div class="hbb"><iconify-icon icon="mdi:star" style="font-size:.65rem"></iconify-icon> '+a.r+'</div><h1 class="ht">'+a.title+'</h1><div class="hm"><span class="rt"><iconify-icon icon="mdi:star"></iconify-icon> '+a.r+'</span><span><iconify-icon icon="mdi:calendar"></iconify-icon> '+a.y+'</span><span><iconify-icon icon="mdi:filmstrip"></iconify-icon> '+a.ep.length+'S</span><span><iconify-icon icon="mdi:play-circle"></iconify-icon> '+totalEps(a)+' EP</span></div><p class="hd">'+a.desc+'</p><div class="hbtns"><button class="bp" onclick="openA(\''+a.id+'\')"><iconify-icon icon="mdi:play"></iconify-icon> Watch Now</button><button class="bgg" onclick="openA(\''+a.id+'\')"><iconify-icon icon="mdi:information"></iconify-icon> Details</button></div></div></div>'});
+hHTML+='<div class="hdots">';heroA.forEach(function(_,i){hHTML+='<button class="'+(i===0?'active':'')+'" onclick="goH('+i+')"></button>'});hHTML+='</div>';
+document.getElementById('heroS').innerHTML=hHTML;
+function goH(i){hI=i;document.querySelectorAll('.hs').forEach(function(s,j){s.classList.toggle('active',j===i)});document.querySelectorAll('.hdots button').forEach(function(d,j){d.classList.toggle('active',j===i)})}
+setInterval(function(){goH((hI+1)%heroA.length)},6000);
+
+// ===== CARDS =====
+function cardH(a,isCW){if(isCW){var cw=JSON.parse(localStorage.getItem('cw')||'[]').find(function(c){return c.id===a.id});var pct=cw?cw.pct:0;var code=cw?epCode(cw.si,cw.ei):'Continue';return'<div class="cd cwc" onclick="openA(\''+a.id+'\')"><div class="ci"><img src="'+a.img+'" loading="lazy" decoding="async" onerror="iErr(this)" alt=""><div class="co"><span style="font-size:.7rem;font-family:JetBrains Mono,monospace;color:var(--neon)">'+code+'</span></div></div><div class="cn"><h3>'+a.title+'</h3><div class="cwb"><div class="cwf" style="width:'+pct+'%"></div></div></div><div class="cf2"></div></div>'}return'<div class="cd" onclick="openA(\''+a.id+'\')"><div class="ci"><img src="'+a.img+'" loading="lazy" decoding="async" onerror="iErr(this)" alt=""><div class="cbd"><iconify-icon icon="mdi:star" style="font-size:.5rem"></iconify-icon> '+a.r+'</div><div class="ce2">'+totalEps(a)+' EP</div><div class="co"><span style="font-size:.68rem;font-weight:500">'+a.y+' · '+a.ep.length+'S</span></div><div class="cp2"><iconify-icon icon="mdi:play"></iconify-icon></div></div><div class="cn"><h3>'+a.title+'</h3><div class="cg2">'+a.g.slice(0,2).map(function(g){return'<span>'+g+'</span>'}).join('')+'</div></div><div class="cf2"></div></div>'}
+function sliderH(items,isCW){return'<div class="sw"><button class="ar l" onclick="this.parentElement.querySelector(\'.sl\').scrollBy({left:-280,behavior:\'smooth\'})"><iconify-icon icon="mdi:chevron-left"></iconify-icon></button><div class="sl">'+items.map(function(a){return cardH(a,isCW)}).join('')+'</div><button class="ar r" onclick="this.parentElement.querySelector(\'.sl\').scrollBy({left:280,behavior:\'smooth\'})"><iconify-icon icon="mdi:chevron-right"></iconify-icon></button></div>'}
+
+// ===== SECTIONS =====
+var SECTIONS=[{id:'continue',title:'Continue Watching',icon:'mdi:history',filter:function(){return false},isCW:true},{id:'trending',title:'Trending Now',icon:'mdi:fire',filter:function(a){return a.cat==='trending'}},{id:'new',title:'New Releases',icon:'mdi:new-box',filter:function(a){return a.cat==='new'}},{id:'popular',title:'Popular Anime',icon:'mdi:star',filter:function(a){return a.cat==='popular'}},{id:'top',title:'Top Rated',icon:'mdi:crown',filter:function(a){return a.cat==='top'}},{id:'action',title:'Action Anime',icon:'mdi:sword-cross',filter:function(a){return a.g.indexOf('Action')>=0}},{id:'fantasy',title:'Fantasy Anime',icon:'mdi:magic-staff',filter:function(a){return a.g.indexOf('Fantasy')>=0}},{id:'romance',title:'Romance Anime',icon:'mdi:heart',filter:function(a){return a.g.indexOf('Romance')>=0}},{id:'sports',title:'Sports Anime',icon:'mdi:basketball',filter:function(a){return a.g.indexOf('Sports')>=0}},{id:'dark',title:'Dark Anime',icon:'mdi:skull',filter:function(a){return a.g.indexOf('Dark')>=0}},{id:'classic',title:'Classic Anime',icon:'mdi:movie-open',filter:function(a){return a.cat==='classic'}},{id:'latest',title:'Latest Episodes',icon:'mdi:clock-fast',filter:function(a){return a.y>=2023}}];
+function bldSec(){var m=document.getElementById('mainC'),h='';SECTIONS.forEach(function(sec){var items;if(sec.isCW){var ids=JSON.parse(localStorage.getItem('cw')||'[]').map(function(c){return c.id});items=ids.map(function(id){return DB.find(function(a){return a.id===id})}).filter(Boolean);if(!items.length)return;h+='<section class="sec" id="sec-continue"><div class="sh"><h2><iconify-icon icon="'+sec.icon+'" style="color:var(--neon)"></iconify-icon> <span class="ac2">'+sec.title+'</span></h2></div>'+sliderH(items,true)+'</section>';return}items=DB.filter(sec.filter);if(!items.length)return;h+='<section class="sec" id="sec-'+sec.title.toLowerCase().replace(/\s/g,'-')+'"><div class="sh"><h2><iconify-icon icon="'+sec.icon+'" style="color:var(--neon)"></iconify-icon> <span class="ac2">'+sec.title+'</span></h2><span class="sa2">'+items.length+' titles <iconify-icon icon="mdi:chevron-right"></iconify-icon></span></div>'+sliderH(items)+'</section>'});m.innerHTML=h}
+bldSec();
+
+// ===== ANIME MODAL =====
+function openA(id){var a=DB.find(function(x){return x.id===id});if(!a)return;var m=document.getElementById('aM'),mc=document.getElementById('aMC');var cw=JSON.parse(localStorage.getItem('cw')||'[]').find(function(c){return c.id===id});var tabs='',epList='';a.ep.forEach(function(sn,si){tabs+='<button class="st'+(si===0?' active':'')+'" onclick="swS(\''+id+'\','+si+',this)">Season '+sn.s+'</button>';if(si===0)epList=bldEL(a,si,cw)});var cL=cw?'Continue '+epCode(cw.si,cw.ei):'Start Watching';mc.innerHTML='<div class="mh"><img src="'+a.img+'" loading="lazy" onerror="iErr(this)" alt=""><div class="mgg"></div><button class="mx" onclick="clA()"><iconify-icon icon="mdi:close"></iconify-icon></button></div><div class="mb2"><h2 class="mt2">'+a.title+'</h2><div class="mm3"><span class="rt" style="color:var(--orange)"><iconify-icon icon="mdi:star"></iconify-icon> '+a.r+'</span><span><iconify-icon icon="mdi:calendar"></iconify-icon> '+a.y+'</span><span><iconify-icon icon="mdi:filmstrip"></iconify-icon> '+a.ep.length+'S</span><span><iconify-icon icon="mdi:play-circle"></iconify-icon> '+totalEps(a)+' EP</span></div><p class="md2">'+a.desc+'</p><div class="mg3">'+a.g.map(function(g){return'<span>'+g+'</span>'}).join('')+'</div><div class="ma"><button class="bp" onclick="playF(\''+id+'\')"><iconify-icon icon="mdi:play"></iconify-icon> '+cL+'</button><button class="bgg" onclick="addCW(\''+id+'\')"><iconify-icon icon="mdi:plus"></iconify-icon> My List</button></div><div class="src-sel"><button class="src-btn active" onclick="setSrc(0,this)"><span class="dot g"></span> AnimeSalt</button><button class="src-btn" onclick="setSrc(1,this)"><span class="dot b"></span> VidSrc</button><button class="src-btn" onclick="setSrc(2,this)"><span class="dot o"></span> Backup</button></div><div class="sts" id="sTabs">'+tabs+'</div><div class="el" id="eList">'+epList+'</div></div>';m.classList.add('open');document.body.style.overflow='hidden'}
+function clA(){document.getElementById('aM').classList.remove('open');document.body.style.overflow=''}
+function bldEL(a,si,cw){return a.ep[si].episodes.map(function(ep){var code=epCode(si,ep.n);var isW=cw&&cw.si===si&&cw.ei===ep.n;return'<div class="ei'+(isW?' watching':'')+'" onclick="playE(\''+a.id+'\','+si+','+ep.n+')"><img class="ei-img" src="'+PH_T+'" data-thumb="1" data-orig="'+a.img+'" loading="lazy" onerror="iErr(this)" alt="'+code+'"><div class="ef"><h4><span class="ec">'+code+'</span>'+ep.t+'</h4><p>'+ep.d+'</p></div><button class="eb"><iconify-icon icon="mdi:play"></iconify-icon></button></div>'}).join('')}
+function swS(id,si,btn){var a=DB.find(function(x){return x.id===id});if(!a)return;document.querySelectorAll('.st').forEach(function(t){t.classList.remove('active')});btn.classList.add('active');var cw=JSON.parse(localStorage.getItem('cw')||'[]').find(function(c){return c.id===id});document.getElementById('eList').innerHTML=bldEL(a,si,cw)}
+function setSrc(s,btn){curSrc=s;document.querySelectorAll('.src-btn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');toast('Switched to '+SRC_N[s],'mdi:swap-horizontal','var(--blue)')}
+
+// ===== PLAYER =====
+var curP={id:'',si:0,ei:0},curUrl='';
+function playE(id,si,ei){var a=DB.find(function(x){return x.id===id});if(!a)return;var sn=a.ep[si];if(!sn)return;var ep=sn.episodes.find(function(e){return e.n===ei});if(!ep)return;var code=epCode(si,ei),url=getVUrl(a,si,ei,curSrc);curP={id:id,si:si,ei:ei};curUrl=url;document.getElementById('aM').classList.remove('open');document.getElementById('pT').textContent=a.title;document.getElementById('pE').textContent=code+' — '+ep.t+' · ['+SRC_N[curSrc]+']';var iframe=document.getElementById('pIf'),loading=document.getElementById('pLd');loading.classList.remove('hide');document.getElementById('pLdT').textContent='Connecting to '+SRC_N[curSrc]+'...';iframe.src='';setTimeout(function(){iframe.src=url;var done=false;iframe.onload=function(){if(!done){done=true;loading.classList.add('hide')}};setTimeout(function(){if(!done){done=true;loading.classList.add('hide')}},5000)},200);var navHTML='';a.ep.forEach(function(s,ssi){s.episodes.forEach(function(e){var c=epCode(ssi,e.n);navHTML+='<button class="pnb'+(ssi===si&&e.n===ei?' active':'')+'" onclick="playE(\''+id+'\','+ssi+','+e.n+')">'+c+'</button>'})});document.getElementById('pN').innerHTML=navHTML;document.getElementById('pM').classList.add('open');document.body.style.overflow='hidden';saveCW(id,si,ei,sn.episodes.length);addHist(id,si,ei);setTimeout(function(){var ab=document.querySelector('.pnb.active');if(ab)ab.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})},200);toast('Playing: '+a.title+' '+code,'mdi:play-circle')}
+function playF(id){var cw=JSON.parse(localStorage.getItem('cw')||'[]').find(function(c){return c.id===id});if(cw)playE(id,cw.si,cw.ei);else playE(id,0,1)}
+function closePlayer(){document.getElementById('pM').classList.remove('open');document.getElementById('pIf').src='';document.body.style.overflow='';bldSec()}
+function doRefresh(){var iframe=document.getElementById('pIf'),loading=document.getElementById('pLd'),btn=document.getElementById('refBtn');btn.classList.add('spin');loading.classList.remove('hide');document.getElementById('pLdT').textContent='Refreshing...';iframe.src='';setTimeout(function(){iframe.src=curUrl;var done=false;iframe.onload=function(){if(!done){done=true;loading.classList.add('hide');btn.classList.remove('spin')}};setTimeout(function(){if(!done){done=true;loading.classList.add('hide');btn.classList.remove('spin')}},4000)},300);toast('Refreshing...','mdi:refresh','var(--cyan)')}
+function doNewTab(){if(curUrl){var w=window.open(curUrl,'_blank');if(w)toast('Opened in new tab','mdi:open-in-new','var(--blue)');else toast('Pop-up blocked! Allow popups for this site','mdi:alert','var(--orange)')}}
+
+// ===== CONTINUE WATCHING =====
+function saveCW(id,si,ei,total){var cw=JSON.parse(localStorage.getItem('cw')||'[]');var i=cw.findIndex(function(c){return c.id===id});var pct=Math.min(100,Math.round((ei/total)*100));if(i>=0)cw.splice(i,1);cw.unshift({id:id,si:si,ei:ei,pct:pct,t:Date.now()});if(cw.length>20)cw=cw.slice(0,20);localStorage.setItem('cw',JSON.stringify(cw))}
+function addCW(id){var a=DB.find(function(x){return x.id===id});if(!a)return;var cw=JSON.parse(localStorage.getItem('cw')||'[]');if(!cw.find(function(c){return c.id===id})){cw.unshift({id:id,si:0,ei:1,pct:0,t:Date.now()});localStorage.setItem('cw',JSON.stringify(cw));toast(a.title+' added!','mdi:heart','var(--pink)')}else toast('Already in list','mdi:information','var(--orange)')}
+
+// ===== SEARCH =====
+var sI=document.getElementById('sI'),sD=document.getElementById('sD');
+sI.addEventListener('input',function(){var q=this.value.trim().toLowerCase();if(!q){sD.classList.remove('show');return}var r=DB.filter(function(a){return a.title.toLowerCase().indexOf(q)>=0||a.jp.toLowerCase().indexOf(q)>=0||a.g.some(function(g){return g.toLowerCase().indexOf(q)>=0})}).slice(0,8);if(!r.length){sD.innerHTML='<div class="sde"><iconify-icon icon="mdi:magnify-close" style="font-size:1.3rem;display:block;margin-bottom:6px"></iconify-icon>No anime found</div>';sD.classList.add('show');return}sD.innerHTML=r.map(function(a){return'<div class="sdi" onclick="openA(\''+a.id+'\');sD.classList.remove(\'show\');sI.value=\'\'"><img src="'+a.img+'" loading="lazy" onerror="iErr(this)" alt=""><div><h4>'+a.title+'</h4><p>'+a.g.join(', ')+' · '+a.y+' · ★ '+a.r+'</p></div></div>'}).join('');sD.classList.add('show')});
+document.addEventListener('click',function(e){if(!e.target.closest('.ns'))sD.classList.remove('show')});
+document.getElementById('aM').addEventListener('click',function(e){if(e.target===this)clA()});
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='Escape'){if(document.getElementById('pM').classList.contains('open'))closePlayer();else if(document.getElementById('aM').classList.contains('open'))clA();else document.querySelectorAll('.gpm.open').forEach(function(m){closeP(m.id.replace('p-',''))})}if((e.key==='f'||e.key==='F')&&!e.ctrlKey){e.preventDefault();sI.focus()}if(e.key==='r'||e.key==='R'){if(document.getElementById('pM').classList.contains('open')){e.preventDefault();doRefresh()}}});
+
+// ===== DEMO DATA =====
+if(!localStorage.getItem('cw')){localStorage.setItem('cw',JSON.stringify([{id:'solo-leveling',si:0,ei:5,pct:42,t:Date.now()},{id:'jujutsu-kaisen',si:1,ei:8,pct:35,t:Date.now()-1e5},{id:'demon-slayer',si:0,ei:12,pct:46,t:Date.now()-2e5},{id:'frieren',si:0,ei:15,pct:54,t:Date.now()-3e5},{id:'oshi-no-ko',si:1,ei:5,pct:38,t:Date.now()-4e5}]));bldSec()}
+if(!localStorage.getItem('av-h')){var dh=[];['solo-leveling','jujutsu-kaisen','demon-slayer','frieren','oshi-no-ko'].forEach(function(id,i){var a=DB.find(function(x){return x.id===id});if(a)dh.push({id:id,si:0,ei:Math.min(i+1,a.ep[0].episodes.length),t:Date.now()-i*1e5})});localStorage.setItem('av-h',JSON.stringify(dh))}
+updBdg();
+console.log('%c✦ Anime Tube Pro Infinity — '+DB.length+' anime — Ready','color:#00ff99;font-size:13px;font-weight:bold');
+</script>
+</body>
+</html>
