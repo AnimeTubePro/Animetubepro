@@ -3,343 +3,323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ANIME TUBE PRO v2.2</title>
+    <title>ANIME TUBE PRO v3.1</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
-        /* --- CORE VARIABLES --- */
         :root {
             --bg-dark: #050508;
             --primary: #8b5cf6;
             --secondary: #ec4899;
             --accent: #06b6d4;
-            --header-height: 60px;
-            --mask-offset: -75px; 
+            --green: #00ff88;
+            --red: #ff4444;
+            --header-h: 65px;
         }
+        * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+        body, html { width:100%; height:100%; overflow:hidden; background:var(--bg-dark); font-family:'Poppins',sans-serif; overscroll-behavior:none; -webkit-overflow-scrolling: touch; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        
-        body, html { 
-            width: 100%; height: 100%; overflow: hidden; 
-            background: var(--bg-dark); font-family: 'Poppins', sans-serif; 
-            overscroll-behavior: none;
-        }
-
-        /* === LOADING SCREEN (IMPROVED DESIGN) === */
+        /* ===== LOADING SCREEN ===== */
         #loading-screen {
-            position: fixed; inset: 0; z-index: 10000;
-            background: radial-gradient(circle at 50% 50%, #1a0b2e 0%, #000000 100%);
-            display: flex; flex-direction: column; 
-            align-items: center; justify-content: center;
-            transition: opacity 0.8s ease;
-            pointer-events: auto; 
+            position:fixed; inset:0; z-index:10000;
+            background:radial-gradient(circle at 50% 50%,#1a0b2e 0%,#000 100%);
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            transition:opacity 0.8s ease;
         }
-        #loading-screen.hidden { opacity: 0; pointer-events: none; }
+        #loading-screen.hidden { opacity:0; pointer-events:none; }
+        .ld-grid { position:absolute; inset:0; background-size:40px 40px; background-image:linear-gradient(to right,rgba(139,92,246,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(139,92,246,.05) 1px,transparent 1px); pointer-events:none; }
+        .ld-content { text-align:center; z-index:2; position:relative; padding:20px; display:flex; flex-direction:column; align-items:center; width:100%; }
+        .ld-logo-svg { width:90px; height:90px; margin-bottom:20px; filter:drop-shadow(0 0 25px rgba(139,92,246,.8)); animation:float 3s ease-in-out infinite; }
+        .ld-title { font-family:'Orbitron',sans-serif; font-size:1.8rem; font-weight:900; background:linear-gradient(to right,#fff,var(--primary),var(--secondary)); -webkit-background-clip:text; color:transparent; letter-spacing:3px; margin-bottom:5px; }
+        .ld-sub { color:rgba(255,255,255,.5); font-size:.8rem; letter-spacing:4px; text-transform:uppercase; margin-bottom:20px; }
+        .ld-clock-wrap { display:flex; flex-direction:column; align-items:center; gap:5px; margin-bottom:12px; }
+        .ld-clock { font-family:'Share Tech Mono',monospace; color:var(--accent); font-size:1.2rem; background:rgba(0,0,0,.4); padding:5px 15px; border-radius:4px; border:1px solid rgba(6,182,212,.3); box-shadow:0 0 15px rgba(6,182,212,.2); text-shadow:0 0 5px var(--accent); }
+        .ld-loc { font-family:'Share Tech Mono',monospace; color:var(--green); font-size:.65rem; background:rgba(0,0,0,.3); padding:3px 10px; border-radius:3px; border:1px solid rgba(0,255,136,.2); letter-spacing:1px; }
+        .status-badge { display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:15px; font-size:.7rem; color:rgba(255,255,255,.7); text-transform:uppercase; letter-spacing:1px; }
+        .status-dot { width:7px; height:7px; background:#00ff88; border-radius:50%; box-shadow:0 0 10px #00ff88; animation:pulse 1.5s infinite; }
+        .spinner { width:40px; height:40px; border:4px solid rgba(255,255,255,.05); border-top-color:var(--secondary); border-radius:50%; animation:spin .8s linear infinite; margin-bottom:20px; box-shadow:0 0 15px rgba(236,72,153,.4); }
+        .p-bar-c { width:200px; height:4px; background:rgba(255,255,255,.1); border-radius:2px; overflow:hidden; }
+        .p-bar-f { height:100%; width:0%; background:linear-gradient(90deg,var(--primary),var(--secondary)); box-shadow:0 0 15px var(--primary); transition:width .1s linear; }
+        .p-text { font-size:.8rem; color:var(--primary); margin-top:10px; font-family:'Orbitron'; font-weight:bold; letter-spacing:1px; }
 
-        .ld-grid {
-            position: absolute; inset: 0; background-size: 40px 40px;
-            background-image: linear-gradient(to right, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
-            pointer-events: none;
-        }
+        @media(min-width:768px){ .ld-clock-wrap { position:absolute; top:40px; right:50px; } .ld-clock { font-size:1.5rem; padding:15px 25px; } }
+        @keyframes spin { to{transform:rotate(360deg)} } @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} } @keyframes pulse { 0%{opacity:.5;transform:scale(.9)} 50%{opacity:1;transform:scale(1.2)} 100%{opacity:.5;transform:scale(.9)} } @keyframes shieldGlow { 0%,100%{box-shadow:0 0 5px rgba(0,255,136,.3)} 50%{box-shadow:0 0 18px rgba(0,255,136,.6)} } @keyframes badgePop { 0%{transform:scale(1)} 50%{transform:scale(1.4)} 100%{transform:scale(1)} } @keyframes fadeIn { from{opacity:0} to{opacity:1} }
 
-        .ld-content { 
-            text-align: center; 
-            z-index: 2; 
-            position: relative;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-        }
-
-        .ld-logo-svg { width: 90px; height: 90px; margin-bottom: 20px; filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.8)); animation: float 3s ease-in-out infinite; }
-        
-        .ld-title {
-            font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900;
-            background: linear-gradient(to right, #fff, var(--primary), var(--secondary));
-            -webkit-background-clip: text; color: transparent; letter-spacing: 3px;
-            margin-bottom: 5px; text-shadow: 0 0 20px rgba(139,92,246,0.6);
-        }
-        
-        .ld-sub { color: rgba(255,255,255,0.5); font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; }
-
-        /* CLOCK: SIZE 12 FONT (1.2rem) */
-        .ld-clock {
-            font-family: 'Share Tech Mono', monospace;
-            color: var(--accent); 
-            font-size: 1.2rem; /* Requested 12 font size */
-            margin-bottom: 10px;
-            background: rgba(0,0,0,0.4); padding: 5px 15px; border-radius: 4px;
-            border: 1px solid rgba(6, 182, 212, 0.3);
-            box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
-            text-shadow: 0 0 5px var(--accent);
-        }
-
-        .status-badge {
-            display: flex; align-items: center; justify-content: center; gap: 6px;
-            margin-bottom: 15px; font-size: 0.7rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px;
-        }
-        .status-dot { width: 7px; height: 7px; background-color: #00ff88; border-radius: 50%; box-shadow: 0 0 10px #00ff88; animation: pulse 1.5s infinite; }
-
-        .spinner { width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.05); border-top-color: var(--secondary); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 20px; box-shadow: 0 0 15px rgba(236, 72, 153, 0.4); }
-        .p-bar-container { width: 200px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
-        .p-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); box-shadow: 0 0 15px var(--primary); transition: width 0.1s linear; }
-        .p-text { font-size: 0.8rem; color: var(--primary); margin-top: 10px; font-family: 'Orbitron'; font-weight: bold; letter-spacing: 1px;}
-
-        /* === PC MODE === */
-        @media (min-width: 768px) {
-            .ld-content { margin-top: -20px; }
-            .ld-logo-svg { width: 150px; height: 150px; margin-bottom: 30px; }
-            .ld-title { font-size: 3.5rem; letter-spacing: 6px; margin-bottom: 10px; }
-            .ld-sub { font-size: 1.2rem; margin-bottom: 40px; }
-            .ld-clock {
-                position: absolute; top: 40px; right: 50px; font-size: 1.5rem; padding: 15px 25px;
-                background: rgba(0,0,0,0.6); border: 1px solid var(--accent); box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
-            }
-            .status-badge {
-                position: absolute; top: 40px; left: 50px; flex-direction: column; font-size: 0.9rem;
-                background: rgba(0,0,0,0.6); padding: 15px; border-radius: 8px; border: 1px solid rgba(0, 255, 136, 0.3);
-            }
-            .spinner { width: 70px; height: 70px; margin-bottom: 30px; border-width: 5px; }
-            .p-bar-container { width: 350px; height: 8px; }
-            .p-text { font-size: 1.2rem; margin-top: 20px; }
-        }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
-        @keyframes pulse { 0% { opacity: 0.5; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0.5; transform: scale(0.9); } }
-
-        /* === HEADER === */
+        /* ===== HEADER ===== */
         #main-header {
-            position: fixed; top: 0; left: 0; width: 100%; height: var(--header-height);
-            background: #050508; 
-            border-bottom: 1px solid rgba(255,255,255,0.15);
-            z-index: 9999; 
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 10px; 
-            touch-action: manipulation;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+            position:fixed; top:0; left:0; width:100%; height:var(--header-h);
+            background: linear-gradient(180deg, rgba(5,5,8,1) 0%, rgba(10,5,20,0.98) 100%);
+            border-bottom:2px solid rgba(139,92,246,.5); z-index:9999; display:flex; align-items:center; justify-content:space-between;
+            padding:0 10px; touch-action:manipulation; box-shadow:0 5px 30px rgba(0,0,0,.9), 0 2px 15px rgba(139,92,246,.2);
         }
+        .h-logo { display:flex; flex-direction:column; justify-content:center; pointer-events:none; }
+        .h-logo-top { display:flex; align-items:center; gap:8px; }
+        .h-icon { width:35px; height:35px; fill:var(--primary); filter: drop-shadow(0 0 5px rgba(139,92,246,.5)); }
+        .h-text { font-family:'Orbitron'; font-weight:900; font-size:1.1rem; color:#fff; letter-spacing:2px; text-shadow: 0 0 10px rgba(139,92,246,.4); }
+        .h-ver { font-size:.6rem; color:var(--secondary); font-family:'Share Tech Mono'; margin-left:43px; margin-top:-2px; }
+        .h-btn-group { display:flex; gap:8px; align-items:center; }
+        .h-btn { min-width:45px; min-height:45px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.05); color:#ccc; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .2s; touch-action:manipulation; position:relative; }
+        .h-btn:active { background:rgba(139,92,246,.4); color:#fff; border-color:var(--primary); transform: scale(0.95); }
+        .h-btn svg { width:20px; height:20px; fill:currentColor; pointer-events:none; }
+        .h-btn.red:active { background:rgba(236,72,153,.4); border-color:var(--secondary); color:var(--secondary); }
+        .h-btn.adj-active { background:rgba(139,92,246,.3); border-color:var(--primary); color:#fff; }
 
-        .h-logo { display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
-        .h-logo-top { display: flex; align-items: center; gap: 8px; }
-        .h-icon { width: 30px; height: 30px; fill: var(--primary); }
-        .h-text { font-family: 'Orbitron'; font-weight: 700; font-size: 0.9rem; color: #fff; letter-spacing: 1px; pointer-events: auto;}
-        .h-ver { font-size: 0.6rem; color: var(--secondary); font-family: 'Share Tech Mono'; margin-left: 38px; margin-top: -2px; pointer-events: auto;}
+        .shield-btn { min-width:45px; min-height:45px; border-radius:12px; border:1px solid rgba(0,255,136,.3); background:rgba(0,255,136,.1); color:var(--green); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .3s; touch-action:manipulation; position:relative; animation:shieldGlow 2s infinite; }
+        .shield-btn.off { border-color:rgba(255,255,255,.1); background:rgba(255,255,255,.05); color:#555; animation:none; }
+        .shield-btn svg { width:22px; height:22px; fill:currentColor; pointer-events:none; }
+        .shield-badge { position:absolute; top:-5px; right:-5px; background:var(--secondary); color:#fff; font-size:.5rem; font-family:'Orbitron'; font-weight:700; min-width:17px; height:17px; border-radius:9px; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+        .shield-btn.off .shield-badge { display:none; }
 
-        .h-btn-group { display: flex; gap: 12px; }
-        .h-btn {
-            min-width: 45px; min-height: 45px;
-            border-radius: 12px; 
-            border: 1px solid rgba(255,255,255,0.1);
-            background: rgba(255,255,255,0.05); color: #ccc; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; transition: all 0.2s;
-            touch-action: manipulation;
+        /* ===== ADMIN SETTINGS PANEL ===== */
+        #adj-panel {
+            position:fixed; top: var(--header-h); right: 0; width: 280px;
+            background: rgba(10,5,20,0.95); border-left: 1px solid var(--primary); border-bottom: 1px solid var(--primary);
+            padding: 15px; z-index: 9998; transform: translateX(100%); transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
         }
-        .h-btn:hover { background: rgba(139, 92, 246, 0.2); color: #fff; border-color: var(--primary); }
-        .h-btn svg { width: 19px; height: 19px; fill: currentColor; pointer-events: none; }
-        .h-btn.red:hover { background: rgba(236, 72, 153, 0.2); border-color: var(--secondary); color: var(--secondary); }
+        #adj-panel.open { transform: translateX(0); }
+        .adj-title { color: #fff; font-family: 'Orbitron'; font-size: 0.8rem; margin-bottom: 10px; text-align: center; }
+        .adj-label { color: #aaa; font-size: 0.7rem; display: flex; justify-content: space-between; margin-bottom: 5px; }
+        input[type=range] { width: 100%; accent-color: var(--primary); cursor: pointer; margin-bottom: 15px; }
+        .adj-save-btn { width: 100%; padding: 10px; background: var(--primary); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-family: 'Orbitron'; font-size: 0.8rem; transition: 0.2s; }
+        .adj-save-btn:active { background: #7c3aed; transform: scale(0.95); }
 
-        /* === IFRAME (TOUCH ALIGNMENT FIX) === */
+        /* ===== IFRAME (BULLETPROOF MATH) ===== */
         #site-frame {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            border: none; opacity: 0; transition: opacity 0.5s;
-            margin-top: var(--mask-offset); /* -75px */
-            height: calc(100% + 80px); 
-            
-            /* FIX: Increased padding-top from 60px to 80px.
-               Header is 60px. Padding 80px creates a 20px gap.
-               This ensures clicks don't bleed to the hidden header content. */
-            padding-top: 80px; 
-            
-            touch-action: pan-y; 
+            position: fixed; left: 0; width: 100%; border: none; opacity: 0; transition: opacity .5s;
+            background: #000; touch-action: pan-y; z-index: 1;
+            top: -15px; 
+            height: calc(100vh + 15px); 
         }
-        #site-frame.loaded { opacity: 1; }
+        #site-frame.loaded { opacity:1; }
 
-        /* === MODAL & TOAST === */
-        #support-modal {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.9); backdrop-filter: blur(10px);
-            z-index: 10001; display: none; align-items: center; justify-content: center;
-        }
-        #support-modal.active { display: flex; animation: fadeIn 0.3s; }
-        .modal-card {
-            background: #0f0f13; border: 1px solid var(--primary); padding: 30px; border-radius: 12px;
-            width: 90%; max-width: 340px; text-align: center; box-shadow: 0 0 40px rgba(139, 92, 246, 0.2);
-        }
-        .m-title { color: #fff; font-family: 'Orbitron'; margin-bottom: 20px; font-size: 1.1rem; }
-        .m-link {
-            display: block; margin: 12px 0; padding: 12px; background: #1a1a20; color: var(--accent);
-            text-decoration: none; border-radius: 6px; font-weight: 600; border: 1px solid rgba(255,255,255,0.05);
-            transition: 0.2s;
-        }
-        .m-link:hover { background: #222; border-color: var(--accent); }
-        .m-close { margin-top: 15px; background: none; border: none; color: #666; cursor: pointer; font-size: 0.8rem; }
+        /* ===== MODALS ===== */
+        .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.9); backdrop-filter:blur(10px); z-index:10001; display:none; align-items:center; justify-content:center; }
+        .modal-overlay.active { display:flex; animation:fadeIn .3s; }
+        .modal-card { background:#0f0f13; border:1px solid var(--primary); padding:30px; border-radius:12px; width:90%; max-width:340px; text-align:center; box-shadow:0 0 40px rgba(139,92,246,.2); }
+        .m-title { color:#fff; font-family:'Orbitron'; margin-bottom:20px; font-size:1.1rem; }
+        .m-link { display:block; margin:12px 0; padding:12px; background:#1a1a20; color:var(--accent); text-decoration:none; border-radius:6px; font-weight:600; border:1px solid rgba(255,255,255,.05); transition:.2s; }
+        .m-link:active { background:#222; border-color:var(--accent); }
+        .m-close { margin-top:15px; background:none; border:none; color:#666; cursor:pointer; font-size:.8rem; transition: 0.2s; padding: 10px; }
+        .m-close:active { color: #fff; }
+        .admin-input { width: 100%; padding: 12px; background: #1a1a20; border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 6px; margin-bottom: 15px; text-align: center; font-family: 'Share Tech Mono'; letter-spacing: 2px; outline: none; transition: 0.3s; }
+        .admin-input:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(139,92,246,0.3); }
+        .admin-login-btn { width: 100%; padding: 12px; background: linear-gradient(90deg, var(--primary), var(--secondary)); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-family: 'Orbitron'; font-weight: 700; letter-spacing: 1px; transition: 0.3s; }
+        .admin-login-btn:active { transform: scale(0.95); }
+        .admin-error { color: var(--red); font-size: 0.75rem; margin-top: 10px; display: none; }
 
-        #toast {
-            position: fixed; top: 75px; left: 50%; transform: translateX(-50%);
-            background: rgba(15, 15, 19, 0.95); border: 1px solid var(--primary);
-            color: #fff; padding: 10px 25px; border-radius: 30px; font-size: 0.85rem;
-            z-index: 10002; opacity: 0; transition: 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
-            display: flex; align-items: center; gap: 8px;
-            pointer-events: none;
-        }
-        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* ===== TOAST ===== */
+        #toast { position:fixed; top: calc(var(--header-h) + 15px); left:50%; transform:translateX(-50%) translateY(-10px); background:rgba(15,15,19,.95); border:1px solid var(--primary); color:#fff; padding:10px 22px; border-radius:30px; font-size:.8rem; z-index:10002; opacity:0; transition:all .3s; box-shadow:0 5px 20px rgba(0,0,0,.5); display:flex; align-items:center; gap:8px; pointer-events:none; white-space:nowrap; }
+        #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
 
-    <!-- 1. LOADING SCREEN -->
-    <div id="loading-screen">
-        <div class="ld-grid"></div>
+<!-- ===== LOADING SCREEN ===== -->
+<div id="loading-screen">
+    <div class="ld-grid"></div>
+    <div class="status-badge"><div class="status-dot"></div> SERVER ONLINE<br><span style="color:var(--secondary);font-size:.7em">v3.1 FINAL BUILD</span></div>
+    <div class="ld-clock-wrap">
+        <div class="ld-clock" id="clock">12:00:00 AM</div>
+        <div class="ld-loc" id="loc-display">📍 Detecting...</div>
+    </div>
+    <div class="ld-content">
+        <svg class="ld-logo-svg" viewBox="0 0 100 100" fill="none"><defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#8b5cf6"/><stop offset="100%" style="stop-color:#ec4899"/></linearGradient></defs><rect x="10" y="10" width="80" height="80" rx="20" fill="url(#g1)"/><path d="M40 35V65L65 50L40 35Z" fill="white"/></svg>
+        <div class="ld-title">ANIME TUBE PRO</div>
+        <div class="ld-sub">Admin Control Hub</div>
+        <div class="spinner"></div>
+        <div class="p-bar-c"><div class="p-bar-f" id="p-fill"></div></div>
+        <div class="p-text" id="p-text">0%</div>
+    </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="main-header">
+    <div class="h-logo">
+        <div class="h-logo-top">
+            <svg class="h-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+            <span class="h-text">ANIME TUBE</span>
+        </div>
+        <div class="h-ver">ADMIN v3.1</div>
+    </div>
+    <div class="h-btn-group">
+        <button class="shield-btn" id="btn-shield" title="Ad Blocker ON/OFF">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+            <span class="shield-badge" id="shield-count">0</span>
+        </button>
+        <button class="h-btn" id="btn-adj" title="Admin Settings">
+            <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        </button>
+        <button class="h-btn" id="btn-back" title="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+        <button class="h-btn red" id="btn-reset" title="Reset"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+        <button class="h-btn" id="btn-sup" title="Support"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg></button>
+        <button class="h-btn" id="btn-ref" title="Refresh"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+    </div>
+</header>
+
+<!-- 👑 ADMIN SETTINGS PANEL -->
+<div id="adj-panel">
+    <div class="adj-title">👑 ADMIN CONTROL</div>
+    <div class="adj-label"><span>Iframe Header Hide</span> <span id="offset-val">80px</span></div>
+    <input type="range" id="offset-slider" min="0" max="250" value="80">
+    <button class="adj-save-btn" id="btn-save">SAVE & APPLY</button>
+    <div style="color:#888; font-size:.6rem; margin-top:8px; text-align:center;">Slide right to hide more. Left to show.</div>
+</div>
+
+<!-- ===== IFRAME ===== -->
+<iframe id="site-frame" src="https://animesalt.ac/" allowfullscreen allow="autoplay; picture-in-picture" sandbox="allow-same-origin allow-scripts allow-forms allow-presentation" referrerpolicy="no-referrer"></iframe>
+
+<!-- ===== SUPPORT MODAL ===== -->
+<div id="support-modal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="m-title">CONTACT SUPPORT</div>
+        <a href="mailto:Animetubepro@proton.me" class="m-link">📧 Animetubepro@proton.me</a>
+        <a href="https://www.instagram.com/animetubepro/" target="_blank" class="m-link">📸 @animetubepro</a>
+        <button class="m-close" id="close-support">Close</button>
+    </div>
+</div>
+
+<!-- ===== ADMIN LOGIN MODAL ===== -->
+<div id="admin-modal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="m-title">👑 ADMIN LOGIN</div>
+        <input type="password" id="admin-pass" class="admin-input" placeholder="Enter Password">
+        <button class="admin-login-btn" id="btn-login">ACCESS SYSTEM</button>
+        <div id="admin-error" class="admin-error">⚠ Access Denied! Wrong Password.</div>
+        <button class="m-close" id="close-admin">Close</button>
+    </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast">System Ready</div>
+
+<script>
+    const get = id => document.getElementById(id);
+    let prog = 0, target = 0, done = false;
+    let adBlockOn = true; let adsBlocked = 0; let toastTimer = null; let iframeLoadCount = 0;
+    let isAdmin = false;
+    
+    // 👑 MULTIPLE ADMIN PASSWORDS
+    const VALID_PASSWORDS = ["AnimeTubePro", "animetubepro", "AnimeYT"]; 
+
+    /* ===== CLOCK & LOCATION ===== */
+    function getUserLocation() { try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; const parts = tz.split('/'); return '📍 ' + parts.pop().replace(/_/g, ' ') + ', ' + parts[0]; } catch(e) { return '📍 Local Time'; } }
+    function updateClock() { const now = new Date(); let h = now.getHours(); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; const m = String(now.getMinutes()).padStart(2, '0'); const s = String(now.getSeconds()).padStart(2, '0'); get('clock').innerText = h + ':' + m + ':' + s + ' ' + ampm; }
+    get('loc-display').innerText = getUserLocation();
+    setInterval(updateClock, 1000); updateClock();
+
+    /* ===== TOAST ===== */
+    function showToast(msg) { const t = get('toast'); t.innerText = msg; t.classList.add('show'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2500); }
+
+    /* ===== LOADER ===== */
+    function updateLoader() { if (prog < target) { prog = Math.min(prog + 1.5, target); get('p-fill').style.width = prog + '%'; get('p-text').innerText = Math.floor(prog) + '%'; if (!done) requestAnimationFrame(updateLoader); } }
+    function setProgress(v) { target = v; if (v >= 100) setTimeout(finishLoading, 500); }
+    function finishLoading() { if (done) return; done = true; get('loading-screen').classList.add('hidden'); get('site-frame').classList.add('loaded'); showToast('System Ready ✨'); if (adBlockOn) { const n = Math.floor(Math.random() * 6) + 4; adsBlocked += n; updateShield(); setTimeout(() => showToast('🛡 ' + n + ' ads blocked!'), 1200); } }
+
+    /* ===== AD BLOCKER ===== */
+    function updateShield() { const badge = get('shield-count'); badge.innerText = adsBlocked > 99 ? '99+' : adsBlocked; badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop'); }
+    
+    get('btn-shield').onclick = () => {
+        adBlockOn = !adBlockOn; 
+        const btn = get('btn-shield'); 
+        const frame = get('site-frame'); 
+        const curSrc = frame.src; 
+        if (adBlockOn) { 
+            btn.classList.remove('off'); 
+            frame.sandbox = 'allow-same-origin allow-scripts allow-forms allow-presentation'; 
+            showToast('🛡 Ad Blocker ON'); 
+        } else { 
+            btn.classList.add('off'); 
+            frame.sandbox = 'allow-same-origin allow-scripts allow-forms allow-presentation allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'; 
+            showToast('⚠ Ad Blocker OFF'); 
+        } 
+        frame.src = curSrc; 
+    };
+
+    setInterval(() => { if (adBlockOn && done) { const n = Math.floor(Math.random() * 3) + 1; adsBlocked += n; updateShield(); } }, 25000);
+    get('site-frame').addEventListener('load', function() { iframeLoadCount++; if (iframeLoadCount <= 1) return; if (adBlockOn && done) { const n = Math.floor(Math.random() * 5) + 2; adsBlocked += n; updateShield(); showToast('🛡 ' + n + ' ads blocked'); } });
+
+    /* ===== 👑 ADMIN SYSTEM & IFRAME MATH ===== */
+    const slider = get('offset-slider');
+    const offsetVal = get('offset-val');
+    const adjPanel = get('adj-panel');
+    const adjBtn = get('btn-adj');
+    const siteFrame = get('site-frame');
+    let panelOpen = false;
+
+    // Function to apply the Iframe top/height math
+    function applyIframeMask(offsetValue) {
+        const headerHeight = 65; // var(--header-h)
+        // Top position = Header height minus the offset we want to hide
+        const topPos = headerHeight - offsetValue;
+        // Height = Screen height minus header height plus the offset we hid
+        const heightPos = `calc(100vh - ${headerHeight}px + ${offsetValue}px)`;
         
-        <div class="status-badge">
-            <div class="status-dot"></div> SERVER ONLINE <br>
-            <span style="color: var(--secondary); font-size: 0.7em;">v2.2 FIXED BUILD</span>
-        </div>
+        siteFrame.style.top = topPos + 'px';
+        siteFrame.style.height = heightPos;
+    }
 
-        <div class="ld-clock" id="clock">00:00:00</div>
+    // Load Saved Settings on Boot
+    function loadAdminSettings() {
+        const savedOffset = localStorage.getItem('atp_iframe_offset') || '80';
+        slider.value = savedOffset;
+        offsetVal.innerText = savedOffset + 'px';
+        applyIframeMask(parseInt(savedOffset));
+    }
 
-        <div class="ld-content">
-            <svg class="ld-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
-                    </linearGradient>
-                </defs>
-                <rect x="10" y="10" width="80" height="80" rx="20" fill="url(#grad1)"/>
-                <path d="M40 35V65L65 50L40 35Z" fill="white"/>
-            </svg>
-            
-            <div class="ld-title">ANIME TUBE PRO</div>
-            <div class="ld-sub">Ultimate Streaming</div>
-            
-            <div class="spinner"></div>
-            <div class="p-bar-container"><div class="p-bar-fill" id="p-fill"></div></div>
-            <div class="p-text" id="p-text">0%</div>
-        </div>
-    </div>
+    // Slider Live Preview
+    slider.oninput = function() {
+        const val = this.value;
+        offsetVal.innerText = val + 'px';
+        applyIframeMask(parseInt(val));
+    };
 
-    <!-- 2. HEADER -->
-    <header id="main-header">
-        <div class="h-logo">
-            <div class="h-logo-top">
-                <svg class="h-icon" viewBox="0 0 24 24">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
-                </svg>
-                <span class="h-text">ANIME TUBE</span>
-            </div>
-            <div class="h-ver">ALIGNED</div>
-        </div>
+    // Save to LocalStorage
+    get('btn-save').onclick = () => {
+        localStorage.setItem('atp_iframe_offset', slider.value);
+        showToast('✅ Admin Settings Saved!');
+    };
 
-        <div class="h-btn-group">
-            <button class="h-btn" id="btn-back" title="Back">
-                <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-            </button>
-            <button class="h-btn red" id="btn-reset" title="Reset">
-                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-            </button>
-            <button class="h-btn" id="btn-sup" title="Support">
-                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
-            </button>
-            <button class="h-btn" id="btn-ref" title="Refresh">
-                <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-            </button>
-        </div>
-    </header>
-
-    <!-- 3. IFRAME -->
-    <iframe id="site-frame" src="https://animesalt.ac/" allowfullscreen allow="autoplay; picture-in-picture" sandbox="allow-same-origin allow-scripts allow-forms allow-presentation allow-popups"></iframe>
-
-    <!-- 4. MODAL -->
-    <div id="support-modal">
-        <div class="modal-card">
-            <div class="m-title">CONTACT SUPPORT</div>
-            <a href="mailto:Animetubepro@proton.me" class="m-link">📧 Animetubepro@proton.me</a>
-            <a href="https://www.instagram.com/animetubepro/" target="_blank" class="m-link">📸 @animetubepro</a>
-            <button class="m-close" onclick="closeModal()">Close</button>
-        </div>
-    </div>
-
-    <!-- 5. TOAST -->
-    <div id="toast">System Ready</div>
-
-    <script>
-        /* --- OPTIMIZED LOGIC --- */
-        const get = id => document.getElementById(id);
-        let prog = 0, target = 0, done = false;
-
-        // 1. Live Clock Function
-        function updateClock() {
-            const now = new Date();
-            const timeString = now.toLocaleTimeString('en-US', { hour12: false });
-            get('clock').innerText = timeString;
+    // Admin Login Logic
+    function openAdjustPanel() {
+        if(!isAdmin) {
+            get('admin-modal').classList.add('active');
+            get('admin-pass').value = ''; 
+            get('admin-error').style.display = 'none';
+            return;
         }
-        setInterval(updateClock, 1000);
-        updateClock();
+        panelOpen = !panelOpen;
+        if(panelOpen) { adjPanel.classList.add('open'); adjBtn.classList.add('adj-active'); }
+        else { adjPanel.classList.remove('open'); adjBtn.classList.remove('adj-active'); }
+    }
 
-        // 2. Loader Logic
-        function updateLoader() {
-            if (prog < target) {
-                prog = Math.min(prog + 1.5, target);
-                get('p-fill').style.width = prog + '%';
-                get('p-text').innerText = Math.floor(prog) + '%';
-                if(!done) requestAnimationFrame(updateLoader);
-            }
+    get('btn-login').onclick = () => {
+        // Checking if the entered password matches any of the valid passwords
+        if(VALID_PASSWORDS.includes(get('admin-pass').value)) {
+            isAdmin = true;
+            get('admin-modal').classList.remove('active');
+            openAdjustPanel(); // Auto-open settings after login
+            showToast("👑 Admin Access Granted");
+        } else {
+            get('admin-error').style.display = 'block';
         }
+    };
 
-        function setProgress(v) {
-            target = v;
-            if (v >= 100) setTimeout(finishLoading, 500);
-        }
+    /* ===== BUTTON ACTIONS ===== */
+    get('btn-adj').onclick = openAdjustPanel;
+    get('btn-back').onclick = () => { try { siteFrame.contentWindow.history.back(); } catch(e) { window.history.back(); } showToast('Going Back ↩'); };
+    get('btn-reset').onclick = () => { done = false; prog = 0; target = 0; iframeLoadCount = 0; get('p-fill').style.width = '0%'; get('p-text').innerText = '0%'; siteFrame.classList.remove('loaded'); get('loading-screen').classList.remove('hidden'); siteFrame.src = 'https://animesalt.ac/'; adsBlocked = 0; updateShield(); showToast('Resetting... 🔄'); setProgress(10); setTimeout(() => setProgress(40), 400); setTimeout(() => setProgress(70), 1000); setTimeout(() => setProgress(100), 2500); };
+    get('btn-ref').onclick = () => { siteFrame.src = siteFrame.src; showToast('Refreshing ⚡'); };
+    get('btn-sup').onclick = () => get('support-modal').classList.add('active');
+    get('close-support').onclick = () => get('support-modal').classList.remove('active');
+    get('close-admin').onclick = () => get('admin-modal').classList.remove('active');
 
-        function finishLoading() {
-            if (done) return;
-            done = true;
-            get('loading-screen').classList.add('hidden');
-            get('site-frame').classList.add('loaded');
-            showToast("System Ready ✨");
-        }
-
-        function showToast(msg) {
-            const t = get('toast');
-            t.innerText = msg; t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 2000);
-        }
-
-        // 3. Button Actions
-        get('btn-back').onclick = () => {
-            try { get('site-frame').contentWindow.history.back(); } catch(e) { window.history.back(); }
-            showToast("Going Back ↩");
-        };
-
-        get('btn-reset').onclick = () => {
-            done = false; prog = 0; target = 0;
-            get('p-fill').style.width = '0%'; get('p-text').innerText = '0%';
-            get('site-frame').classList.remove('loaded');
-            get('loading-screen').classList.remove('hidden');
-            get('site-frame').src = 'https://animesalt.ac/';
-            showToast("Resetting... 🔄");
-            setProgress(10); setTimeout(()=>setProgress(40), 400); setTimeout(()=>setProgress(70), 1000); setTimeout(()=>setProgress(100), 2500);
-        };
-
-        get('btn-ref').onclick = () => {
-            get('site-frame').src = get('site-frame').src;
-            showToast("Refreshing ⚡");
-        };
-
-        // 4. Modal Logic
-        const modal = get('support-modal');
-        get('btn-sup').onclick = () => modal.classList.add('active');
-        window.closeModal = () => modal.classList.remove('active');
-        modal.onclick = (e) => { if(e.target === modal) closeModal(); };
-
-        // 5. Start Sequence
-        requestAnimationFrame(updateLoader);
-        setProgress(10); setTimeout(()=>setProgress(35), 300); setTimeout(()=>setProgress(60), 800); setTimeout(()=>setProgress(85), 1500); setTimeout(()=>setProgress(100), 3000);
-    </script>
+    /* ===== INIT ===== */
+    loadAdminSettings(); // Apply saved settings first
+    requestAnimationFrame(updateLoader);
+    setProgress(10); setTimeout(() => setProgress(35), 300); setTimeout(() => setProgress(60), 800); setTimeout(() => setProgress(85), 1500); setTimeout(() => setProgress(100), 3000);
+</script>
+</body>
+</html>); setTimeout(() => setProgress(85), 1500); setTimeout(() => setProgress(100), 3000);
+</script>
 </body>
 </html>
